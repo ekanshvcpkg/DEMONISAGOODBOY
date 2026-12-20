@@ -1,0 +1,15 @@
+[
+  {"date": "Monday, June 9", "notifications": [
+    {"app": "Payments", "title": "You received $49.00", "body": "New order from Sam K.", "icon": "banknote", "time": "2m ago"},
+    {"app": "Payments", "title": "You received $49.00", "body": "New order from Priya", "icon": "banknote", "time": "1m ago"},
+    {"app": "Payments", "title": "You received $129.00", "body": "Bundle order from Leo M.", "icon": "banknote"}
+  ]},
+  {"clock": "11:58", "date": "Saturday, September 27", "notifications": [
+    {"app": "Store Dashboard", "title": "New order #20481 just came in", "body": "2 items shipping to Lisbon, Portugal. Customer added a note to the order, tap to read it.", "icon": "shopping-bag", "time": "9m ago"},
+    {"app": "Messages", "title": "Maya: did you see the numbers??", "body": "We passed last month's total before lunch. This is the best week we have ever had by far!!", "icon": "message-circle", "time": "6m ago"},
+    {"app": "Mail", "title": "Re: partnership proposal for Q4", "body": "Hi! Loved the last video. We would like to sponsor the next three, what are your rates?", "icon": "mail", "time": "4m ago"},
+    {"app": "Followers", "title": "1,204 new followers today", "body": "Your short is trending in your region. Keep posting to ride the momentum while it lasts.", "icon": "user-plus", "time": "2m ago"},
+    {"app": "Bank", "title": "Deposit received: $12,480.00", "body": "Your available balance has been updated. View the full statement in the app at any time.", "icon": "wallet", "time": "now"}
+  ], "key_index": 4},
+  {"notifications": [{"title": "Interview tomorrow at 10"}, {"title": "You got the job"}]}
+]

@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  VBase scene loop: obj3d.orbit_rings
+  group=obj3d  rendered length = duration + 1 s = 9 s (the extra second is the seam crossfade)
+  Self-made (VBase) three.js: a dark glossy core sphere inside tilted thin orbit rings; satellites complete an integer number of orbits per period (exactly periodic); soft halo glow.
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style><style>/* value gain so highlights reach the gradient map's accent/near-white stops */ #root{filter:brightness(1.6)}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+<canvas id="gl" width="1080" height="1920"></canvas>
+
+</div>
+<script type="module">
+import * as THREE from "./assets/vendor/three.module.js";
+const P=8, W=1080, H=1920, TAU=Math.PI*2;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),antialias:true,alpha:false,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(W,H,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping;
+// studio environment: dark room + emissive strips -> PMREM (three's RoomEnvironment addon is not vendored)
+function makeEnv(strips){
+  const es = new THREE.Scene();
+  es.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20), new THREE.MeshBasicMaterial({color:0x030303, side:THREE.BackSide})));
+  for (const s of strips){ const m = new THREE.Mesh(new THREE.PlaneGeometry(s.w,s.h), new THREE.MeshBasicMaterial({color:new THREE.Color(s.i,s.i,s.i), side:THREE.DoubleSide})); m.position.set(...s.p); m.lookAt(0,0,0); es.add(m); }
+  const pm = new THREE.PMREMGenerator(renderer); const rt = pm.fromScene(es, 0.02); pm.dispose(); return rt.texture;
+}
+function glowTexture(){
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  const r = g.createRadialGradient(128,128,0,128,128,128); r.addColorStop(0,"rgba(255,255,255,1)"); r.addColorStop(0.25,"rgba(255,255,255,.35)"); r.addColorStop(1,"rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0,0,256,256); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+}
+async function setup(){
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x010101);
+  scene.environment = makeEnv([{w:6,h:1,i:2.5,p:[-5,4,4]},{w:1,h:6,i:1.5,p:[5,-1,3]}]);
+  const camera = new THREE.PerspectiveCamera(30, W/H, 0.1, 100);
+  camera.position.set(0, 1.2, 16); camera.lookAt(0,-0.6,0);
+  const root = new THREE.Group(); root.position.y = -0.6; scene.add(root);
+  const core = new THREE.Mesh(new THREE.SphereGeometry(1.1, 96, 48), new THREE.MeshStandardMaterial({color:0x1a1a1a, roughness:0.25, metalness:0.6, envMapIntensity:1.0}));
+  root.add(core);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(), color:0x444444, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+  halo.scale.set(7,7,1); halo.position.z = -1.5; root.add(halo);
+  const rings = [], rnd = mulberry32(31);
+  const spec = [[2.0,0.35,0.1,1],[2.7,-0.5,0.6,2],[3.4,0.9,-0.3,1],[4.1,-0.2,1.2,1],[4.8,0.6,0.4,2]];
+  for (const [r, tx, tz, k] of spec){
+    const g = new THREE.Group(); g.rotation.set(Math.PI/2 + tx, 0, tz); root.add(g);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.008, 8, 256), new THREE.MeshBasicMaterial({color:0x8a8a8a, transparent:true, opacity:0.55}));
+    g.add(ring);
+    const sats = [];
+    const n = 1 + Math.floor(rnd()*2);
+    for (let i=0;i<n;i++){
+      const s = new THREE.Mesh(new THREE.SphereGeometry(0.07 + rnd()*0.06, 24, 12), new THREE.MeshBasicMaterial({color:0xffffff}));
+      const sg = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(), color:0x777777, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+      sg.scale.set(0.9,0.9,1); s.add(sg); g.add(s); sats.push({s, ph: i*Math.PI + rnd()});
+    }
+    rings.push({g, r, k: (rnd()<0.5?-1:1)*k, sats});
+  }
+  const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(-4,5,6); scene.add(key);
+  return function renderAt(t){
+    const a = TAU*t/P;
+    for (const R of rings) for (const S of R.sats){ const th = a*R.k*0.5*2/2 + S.ph; S.s.position.set(Math.cos(a*R.k + S.ph)*R.r, Math.sin(a*R.k + S.ph)*R.r, 0); }
+    root.rotation.y = 0.15*Math.sin(a); root.rotation.x = 0.06*Math.sin(2*a);
+    renderer.render(scene, camera);
+  };
+
+  // body returns function renderAt(t)
+}
+window.__hf=window.__hf||{}; window.__hf.buildReady=window.__hf.buildReady||{};
+const ready=setup().then(renderAt=>{
+  window.__vbRender=renderAt;
+  window.addEventListener("hf-seek",e=>renderAt(e.detail.time));
+  renderAt(0);
+  const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:9,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;
+});
+window.__hf.buildReady.loop=ready;
+ready.catch(e=>console.error(String(e)));
+</script>
+</body></html>

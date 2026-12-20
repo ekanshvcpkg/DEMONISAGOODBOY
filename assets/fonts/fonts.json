@@ -1,0 +1,14 @@
+{
+  "_doc": "Local OFL fonts. Every composition gets @font-face rules from this list, so nothing is fetched at render time.",
+  "families": {
+    "Anton":           {"file": "Anton-Regular.ttf",          "weight": "400",     "license": "OFL-anton.txt"},
+    "Inter Tight":     {"file": "InterTight-Variable.ttf",    "weight": "100 900", "license": "OFL-intertight.txt"},
+    "Inter":           {"file": "Inter-Variable.ttf",         "weight": "100 900", "license": "OFL-inter.txt"},
+    "JetBrains Mono":  {"file": "JetBrainsMono-Variable.ttf", "weight": "100 800", "license": "OFL-jetbrainsmono.txt"},
+    "Bebas Neue":      {"file": "BebasNeue-Regular.ttf",      "weight": "400",     "license": "OFL-bebasneue.txt"},
+    "League Gothic":   {"file": "LeagueGothic-Variable.ttf",  "weight": "400",     "license": "OFL-leaguegothic.txt"},
+    "Oswald":          {"file": "Oswald-Variable.ttf",        "weight": "200 700", "license": "OFL-oswald.txt"},
+    "DM Serif Display":{"file": "DMSerifDisplay-Regular.ttf", "weight": "400",     "license": "OFL-dmserifdisplay.txt"},
+    "Space Grotesk":   {"file": "SpaceGrotesk-Variable.ttf",  "weight": "300 700", "license": "OFL-spacegrotesk.txt"}
+  }
+}

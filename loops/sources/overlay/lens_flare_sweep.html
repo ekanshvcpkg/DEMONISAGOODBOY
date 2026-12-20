@@ -1,0 +1,125 @@
+<!doctype html>
+<!--
+  VBase scene loop: overlay.lens_flare_sweep
+  group=overlay  rendered length = duration + 1 s = 7 s (the extra second is the seam crossfade)
+  Look adapted from the HyperFrames catalog block `lens-flare` (Apache-2.0; WebGPU there): rewritten as a WebGL2 alpha overlay. A light source sweeps across the upper frame with core glow, anamorphic streak, halo and ghost discs mirrored through the centre; its intensity envelope is zero at both ends of the period (seamless). Transparent background.
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:transparent}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="7" data-width="1080" data-height="1920">
+<canvas id="gl" width="1080" height="1920"></canvas>
+
+</div>
+<script id="frag" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+
+#define TAU 6.28318530718
+#define PI 3.14159265359
+uniform float uT; uniform float uP; uniform vec2 uR;
+out vec4 fragColor;
+float hash12(vec2 p){ vec3 p3=fract(vec3(p.xyx)*.1031); p3+=dot(p3,p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+vec2 hash22(vec2 p){ vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); p3+=dot(p3,p3.yzx+33.33); return fract((p3.xx+p3.yz)*p3.zy); }
+float hash13(vec3 p3){ p3=fract(p3*.1031); p3+=dot(p3,p3.zyx+31.32); return fract((p3.x+p3.y)*p3.z); }
+// 4D simplex noise: Ashima Arts / Stefan Gustavson, webgl-noise (MIT)
+vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+float mod289(float x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+10.)*x);}
+float permute(float x){return mod289(((x*34.)+10.)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float taylorInvSqrt(float r){return 1.79284291400159-.85373472095314*r;}
+vec4 grad4(float j, vec4 ip){ const vec4 ones=vec4(1.,1.,1.,-1.); vec4 p,s;
+  p.xyz=floor(fract(vec3(j)*ip.xyz)*7.)*ip.z-1.; p.w=1.5-dot(abs(p.xyz),ones.xyz);
+  s=vec4(lessThan(p,vec4(0.))); p.xyz=p.xyz+(s.xyz*2.-1.)*s.www; return p; }
+float snoise(vec4 v){
+  const vec4 C=vec4(.138196601125011,.276393202250021,.414589803375032,-.447213595499958);
+  vec4 i=floor(v+dot(v,vec4(.309016994374947451))); vec4 x0=v-i+dot(i,C.xxxx);
+  vec4 i0; vec3 isX=step(x0.yzw,x0.xxx); vec3 isYZ=step(x0.zww,x0.yyz);
+  i0.x=isX.x+isX.y+isX.z; i0.yzw=1.-isX; i0.y+=isYZ.x+isYZ.y; i0.zw+=1.-isYZ.xy; i0.z+=isYZ.z; i0.w+=1.-isYZ.z;
+  vec4 i3=clamp(i0,0.,1.); vec4 i2=clamp(i0-1.,0.,1.); vec4 i1=clamp(i0-2.,0.,1.);
+  vec4 x1=x0-i1+C.xxxx; vec4 x2=x0-i2+C.yyyy; vec4 x3=x0-i3+C.zzzz; vec4 x4=x0+C.wwww;
+  i=mod289(i);
+  float j0=permute(permute(permute(permute(i.w)+i.z)+i.y)+i.x);
+  vec4 j1=permute(permute(permute(permute(i.w+vec4(i1.w,i2.w,i3.w,1.))+i.z+vec4(i1.z,i2.z,i3.z,1.))+i.y+vec4(i1.y,i2.y,i3.y,1.))+i.x+vec4(i1.x,i2.x,i3.x,1.));
+  vec4 ip=vec4(1./294.,1./49.,1./7.,0.);
+  vec4 p0=grad4(j0,ip); vec4 p1=grad4(j1.x,ip); vec4 p2=grad4(j1.y,ip); vec4 p3=grad4(j1.z,ip); vec4 p4=grad4(j1.w,ip);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w; p4*=taylorInvSqrt(dot(p4,p4));
+  vec3 m0=max(.6-vec3(dot(x0,x0),dot(x1,x1),dot(x2,x2)),0.); vec2 m1=max(.6-vec2(dot(x3,x3),dot(x4,x4)),0.);
+  m0=m0*m0; m1=m1*m1;
+  return 49.*(dot(m0*m0,vec3(dot(p0,x0),dot(p1,x1),dot(p2,x2)))+dot(m1*m1,vec2(dot(p3,x3),dot(p4,x4))));
+}
+// loop phase: exactly periodic with period uP
+float phase(){ return TAU*uT/uP; }
+vec2 loopCircle(float r){ float a=phase(); return r*vec2(cos(a),sin(a)); }
+// periodic 2D field: noise(p) evolving on a circle through the 4th dimension (r = how much it changes)
+float pnoise(vec2 p, float r, float seed){ vec2 c=loopCircle(r); return snoise(vec4(p, c.x+seed, c.y-seed*.7)); }
+float pfbm(vec2 p, float r, float seed, int oct){ float a=.5, s=0.; for(int i=0;i<8;i++){ if(i>=oct) break; s+=a*pnoise(p,r,seed+float(i)*3.7); p=p*2.03+vec2(1.7,9.2); a*=.5; r*=1.0; } return s; }
+float luma(vec3 c){ return dot(c,vec3(.299,.587,.114)); }
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+vec4 scene(vec2 fc){
+  vec2 uv = fc/uR;
+  vec2 p = (fc-.5*uR)/uR.y;
+  float k = uT/uP;
+  float env = sin(PI*k); env = env*env;
+  vec2 L = vec2(mix(-.48,.48,k), .30 - .06*sin(PI*k));
+  float r = length(p-L);
+  float core = exp(-r*r/.0006) + .35*exp(-r*r/.008) + .10*exp(-r*r/.06);
+  float streak = exp(-pow((p.y-L.y)/.0035,2.))*exp(-abs(p.x-L.x)*2.2)*.8;
+  float rays = 0.;
+  float an = atan(p.y-L.y, p.x-L.x);
+  rays = pow(abs(cos(an*3.)),60.)*exp(-r*9.)*.14;
+  float halo = exp(-pow((r-.16)/.012,2.))*.12;
+  // ghosts along the axis through the centre
+  float gh = 0.;
+  vec2 ax = -L;
+  for(int i=0;i<5;i++){
+    float fi = float(i);
+    float f = .35 + fi*.38;
+    vec2 c = L + ax*f*1.6;
+    float rad = .02 + .035*hash12(vec2(fi,3.));
+    float d = length(p-c);
+    gh += (.05+.07*hash12(vec2(fi,8.)))*(smoothstep(rad, rad*.7, d) + .6*exp(-pow((d-rad)/.004,2.)));
+  }
+  float I = env*(core + streak + rays + halo + gh);
+  float alpha = clamp(I, 0., .85);
+  float lum = mix(.6, 1., clamp(I*1.5,0.,1.));
+  return vec4(vec3(lum), alpha);
+}
+
+void main(){
+  vec4 c = scene(gl_FragCoord.xy);
+  float d = (hash12(gl_FragCoord.xy*1.37+7.)-.5)/255.;   // static dither against banding after the gradient map
+  c.rgb = clamp(c.rgb + d, 0., 1.);
+  c.a = clamp(c.a, 0., 1.);
+  fragColor = vec4(c.rgb*c.a, c.a);  // premultiplied
+}</script>
+<script>
+(function(){
+  const P=6;
+  const cv=document.getElementById("gl");
+  const gl=cv.getContext("webgl2",{preserveDrawingBuffer:true,alpha:true,premultipliedAlpha:true,antialias:false});
+  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s;}
+  const prog=gl.createProgram();
+  gl.attachShader(prog,sh(gl.VERTEX_SHADER,"#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,document.getElementById("frag").textContent.trim()));
+  gl.linkProgram(prog); if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,"a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uT=gl.getUniformLocation(prog,"uT");
+  gl.uniform1f(gl.getUniformLocation(prog,"uP"),P); gl.uniform2f(gl.getUniformLocation(prog,"uR"),1080,1920);
+  gl.viewport(0,0,1080,1920);
+  function renderAt(t){ gl.uniform1f(uT,t); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES,0,3); gl.finish(); }
+  window.__vbRender=renderAt;
+  window.addEventListener("hf-seek",e=>renderAt(e.detail.time));
+  renderAt(0);
+  const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:7,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;
+})();
+</script>
+</body></html>

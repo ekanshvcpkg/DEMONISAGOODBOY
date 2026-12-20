@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "state.json: UI contract (§7.4)",
+  "type": "object",
+  "required": [
+    "stage",
+    "progress",
+    "needs_input"
+  ],
+  "properties": {
+    "stage": {
+      "type": "string"
+    },
+    "progress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "needs_input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "plan",
+                "pick_look",
+                "notes",
+                "critic",
+                "insert",
+                "style_study",
+                "fix_input"
+              ]
+            },
+            "options": {
+              "type": "array"
+            },
+            "message": {
+              "type": "string"
+            },
+            "files": {
+              "type": "object"
+            },
+            "answer_with": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "error": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "updated": {
+      "type": "string"
+    }
+  }
+}

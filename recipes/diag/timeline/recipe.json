@@ -1,0 +1,41 @@
+{
+  "id": "diag.timeline",
+  "name": "Timeline",
+  "description": "A vertical timeline: a glowing line draws downward and 2-6 dated milestones cascade in as it reaches them; the key milestone lights up in the accent on the spoken word. Use for history, journeys, roadmaps, 'how we got here'.",
+  "kind": "live",
+  "category": "diag",
+  "purpose": ["explanation", "concept", "process", "history"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.6, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["items"],
+    "properties": {
+      "items": {
+        "type": "array", "minItems": 2, "maxItems": 6,
+        "items": {
+          "type": "object",
+          "required": ["date", "label"],
+          "properties": {
+            "date": {"type": "string", "maxLength": 12, "description": "'2019', 'MAR 2024', 'DAY 30'"},
+            "label": {"type": "string", "maxLength": 30}
+          },
+          "additionalProperties": false
+        }
+      },
+      "title": {"type": "string", "default": "", "maxLength": 28},
+      "active": {"type": ["integer", "null"], "default": null, "minimum": 0, "maximum": 5, "description": "milestone that lights up; null = last"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the active milestone lights up"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "items [{date<=12, label<=30}] 2-6 (req), title?, active? index, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "diag.flow_steps",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["timeline", "history", "journey", "roadmap", "dates"],
+  "source": {"block": "mk-specs-list, flowchart-vertical", "license": "Apache-2.0", "notes": "VBase original markup; staggered cascade timing (the 'stagger-cascade' idea) and line-draw-then-node-pop from flowchart-vertical"}
+}

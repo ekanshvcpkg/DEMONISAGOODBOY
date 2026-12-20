@@ -1,0 +1,101 @@
+{
+  "id": "3d.card_carousel",
+  "name": "Card carousel (three.js)",
+  "description": "3-6 cards as real glossy slabs on a rotating hexagonal 3D ring (three.js): the ring spins in, decelerates and lands the active card at the front on the key word; accent edge glow on the active card, neighbours dim, light sweeps across the slabs as they turn. Optional heading. Needs WebGL; low-tier machines use 3d.card_carousel_css.",
+  "kind": "live",
+  "category": "3d",
+  "purpose": [
+    "list_item",
+    "explanation",
+    "product",
+    "chapter"
+  ],
+  "layouts": [
+    "FULL_GRAPHIC"
+  ],
+  "duration": [
+    2.0,
+    6.0
+  ],
+  "props": {
+    "type": "object",
+    "required": [
+      "cards"
+    ],
+    "properties": {
+      "cards": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 18
+            },
+            "text": {
+              "type": "string",
+              "default": "",
+              "maxLength": 44
+            },
+            "icon": {
+              "type": "string",
+              "default": "",
+              "maxLength": 40
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "active": {
+        "type": "integer",
+        "minimum": -1,
+        "maximum": 5,
+        "default": -1,
+        "description": "0-based card that lands at the front; -1 = the middle card"
+      },
+      "heading": {
+        "type": "string",
+        "default": "",
+        "maxLength": 28,
+        "description": "Optional heading above the ring"
+      },
+      "land_at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "word id where the active card lands at the front"
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "cards [{title<=18, text?<=44, icon?}] x3-6 (req), active? idx, heading? <=28, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "3d.card_carousel_css",
+  "gpu": "webgl",
+  "css3d_fallback": "3d.card_carousel_css",
+  "text_card": false,
+  "loop_bg": "energy.flowing_gradient",
+  "tags": [
+    "3d",
+    "carousel",
+    "cards",
+    "list",
+    "options"
+  ],
+  "source": {
+    "block": "cuboid-carousel, carousel-orbit-1..5",
+    "license": "Apache-2.0 (block), MIT (three.js)",
+    "notes": "Spin-to-hero motion and slab look studied from cuboid-carousel; VBase three.js scene with card faces painted to CanvasTexture from the look's local fonts and Lucide icons."
+  },
+  "runtime_files": [
+    "node_modules/three/build/three.module.js",
+    "node_modules/three/build/three.core.js"
+  ]
+}

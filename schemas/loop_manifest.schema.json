@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scene-loop library manifest (§10.3)",
+  "type": "object",
+  "required": [
+    "version",
+    "loops"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "base_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "loops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "group",
+          "source",
+          "duration",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+          },
+          "group": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "made_from": {
+            "type": "string"
+          },
+          "gpu": {
+            "enum": [
+              "none",
+              "webgl",
+              "webgpu"
+            ]
+          },
+          "duration": {
+            "type": "number"
+          },
+          "alpha": {
+            "type": "boolean"
+          },
+          "moods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "brightness": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "motion_energy": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "text_safe": {
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "source_only",
+              "rendered",
+              "pending"
+            ]
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

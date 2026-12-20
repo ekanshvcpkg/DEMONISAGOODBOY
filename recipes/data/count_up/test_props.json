@@ -1,0 +1,5 @@
+[
+  {"value": 12000, "unit": "SUBSCRIBERS", "label": "in the first 30 days", "kicker": "Channel growth"},
+  {"value": "1.5L", "prefix": "₹", "unit": "/MONTH", "label": "starting salary for this skill", "kicker": "Entry level pay, 2026", "from": 0},
+  {"value": 7}
+]

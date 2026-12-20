@@ -1,0 +1,62 @@
+{
+  "id": "cta.comment_card",
+  "name": "Comment CTA card",
+  "description": "Editorial comment CTA: the question in bold type over the footage, a small white reply sticker, one accent underline. No fake app widget.",
+  "kind": "live",
+  "category": "cta",
+  "purpose": [
+    "cta"
+  ],
+  "layouts": [
+    "AROLL_FULL"
+  ],
+  "duration": [
+    2.0,
+    6.0
+  ],
+  "props": {
+    "type": "object",
+    "required": [
+      "question"
+    ],
+    "properties": {
+      "question": {
+        "type": "string",
+        "maxLength": 56,
+        "description": "The prompt, e.g. 'Want my full checklist?'"
+      },
+      "keyword": {
+        "type": "string",
+        "default": "",
+        "maxLength": 16,
+        "description": "Word to comment, e.g. 'GUIDE'; empty = generic comment prompt"
+      },
+      "label": {
+        "type": "string",
+        "default": "",
+        "maxLength": 28,
+        "description": "Small line above the question; default 'Comment below' or 'Comment \"KEYWORD\"'"
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "question (req, <=56), keyword? <=16 (word to comment), label? <=28",
+  "key_moment_prop": null,
+  "fallback": "cta.follow_card",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": [
+    "cta",
+    "comment",
+    "engagement",
+    "keyword",
+    "end"
+  ],
+  "source": {
+    "block": "yt-comment-card, message-thread-reveal (motion ideas only)",
+    "license": "Apache-2.0",
+    "notes": "Rewritten after owner review: the dark comment-input widget read as synthetic UI."
+  }
+}

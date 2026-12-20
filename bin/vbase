@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# VBase launcher (macOS/Linux). Runs the engine from the plugin's own uv environment.
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+if [ -x "$DIR/.venv/bin/python" ]; then
+  exec "$DIR/.venv/bin/python" -m vbase.cli "$@"
+fi
+exec uv run --project "$DIR" python -m vbase.cli "$@"

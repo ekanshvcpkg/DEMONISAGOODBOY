@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frame-exact storyboard produced by `vbase validate` (\u00a79.3)",
+  "type": "object",
+  "required": [
+    "fps",
+    "width",
+    "height",
+    "frames",
+    "segments",
+    "words",
+    "beats",
+    "captions"
+  ],
+  "properties": {
+    "fps": {
+      "const": 30
+    },
+    "width": {
+      "type": "integer"
+    },
+    "height": {
+      "type": "integer"
+    },
+    "frames": {
+      "type": "integer"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "look": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "look_candidates": {
+      "type": "array"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "src_f0",
+          "src_f1",
+          "out_f0"
+        ],
+        "properties": {
+          "src_f0": {
+            "type": "integer"
+          },
+          "src_f1": {
+            "type": "integer"
+          },
+          "out_f0": {
+            "type": "integer"
+          },
+          "words": {
+            "type": "array"
+          },
+          "xfade_ms": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "f0",
+          "f1"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^w[0-9]+$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "f0": {
+            "type": "integer"
+          },
+          "f1": {
+            "type": "integer"
+          },
+          "sentence": {
+            "type": "string"
+          },
+          "emphasis": {
+            "type": "boolean"
+          },
+          "behind_head": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "purpose",
+          "layout",
+          "f0",
+          "f1"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "layout": {
+            "enum": [
+              "AROLL_FULL",
+              "AROLL_PUNCHIN",
+              "AROLL_TEXT_BEHIND",
+              "AROLL_TOP_CARD",
+              "AROLL_LOWER_LABEL",
+              "FULL_BROLL",
+              "FULL_GRAPHIC",
+              "BROLL_WITH_VOICE_CAPTIONS",
+              "SPLIT"
+            ]
+          },
+          "f0": {
+            "type": "integer"
+          },
+          "f1": {
+            "type": "integer"
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^w[0-9]+$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^w[0-9]+$"
+          },
+          "recipe": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "props": {
+            "type": "object"
+          },
+          "loop": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "emphasis": {
+            "type": "array"
+          },
+          "behind_head": {
+            "type": "array"
+          },
+          "treatment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text_card": {
+            "type": "boolean"
+          },
+          "needs_matte": {
+            "type": "boolean"
+          },
+          "spoken": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "captions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "f0",
+          "f1",
+          "words"
+        ],
+        "properties": {
+          "f0": {
+            "type": "integer"
+          },
+          "f1": {
+            "type": "integer"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^w[0-9]+$"
+            }
+          },
+          "emphasis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "behind_head": {
+            "type": "boolean"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "below_emphasis": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "title_card": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "cta": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "visual_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "f": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "beat": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cuts": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "dramatic_pause": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "metrics": {
+      "type": "object"
+    }
+  }
+}

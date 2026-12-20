@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Video Understanding Package (\u00a713)",
+  "type": "object",
+  "required": [
+    "version",
+    "source",
+    "words",
+    "sentences",
+    "pauses",
+    "audio_quality"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "path",
+        "duration",
+        "fps",
+        "frames",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "number"
+        },
+        "fps": {
+          "const": 30
+        },
+        "frames": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "orig": {
+          "type": "object"
+        },
+        "crop": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "transcriber": {
+      "type": "string"
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^w[0-9]+$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "conf": {
+            "type": "number"
+          },
+          "sentence": {
+            "type": "string"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "filler",
+                "filler_candidate",
+                "false_start",
+                "retake",
+                "other_voice",
+                "low_conf",
+                "hallucination"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sentences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^w[0-9]+$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^w[0-9]+$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "takes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^w[0-9]+$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^w[0-9]+$"
+          },
+          "status": {
+            "enum": [
+              "kept",
+              "abandoned"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "speech": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "pauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "start",
+          "end"
+        ],
+        "properties": {
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "before": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "dur": {
+            "type": "number"
+          },
+          "kind": {
+            "enum": [
+              "intra",
+              "inter",
+              "lead",
+              "tail"
+            ]
+          }
+        }
+      }
+    },
+    "gap_sounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "energy_db": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "prosody": {
+      "type": "object",
+      "properties": {
+        "words": {
+          "type": "object"
+        },
+        "emphasis_candidates": {
+          "type": "object"
+        },
+        "dramatic_pause_candidates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^w[0-9]+$"
+          }
+        }
+      }
+    },
+    "audio_quality": {
+      "type": "object",
+      "properties": {
+        "lufs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "peak_db": {
+          "type": "number"
+        },
+        "noise_floor_db": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "snr_db": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rolloff99_hz": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "compressed": {
+          "type": "boolean"
+        },
+        "quiet": {
+          "type": "boolean"
+        },
+        "noisy": {
+          "type": "boolean"
+        },
+        "needs_cleanup": {
+          "type": "boolean"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "face": {
+      "type": "object",
+      "properties": {
+        "fps": {
+          "type": "number"
+        },
+        "detector": {
+          "type": "string"
+        },
+        "track": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "t": {
+                "type": "number"
+              },
+              "found": {
+                "type": "boolean"
+              },
+              "box": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "eye_chin": {
+                "type": "array"
+              },
+              "head_top": {
+                "type": "number"
+              },
+              "body": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "object"
+        }
+      }
+    },
+    "scenes": {
+      "type": "array"
+    },
+    "visual": {
+      "type": "object"
+    },
+    "sheets": {
+      "type": "object"
+    },
+    "timings": {
+      "type": "object"
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "face",
+              "footage"
+            ]
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

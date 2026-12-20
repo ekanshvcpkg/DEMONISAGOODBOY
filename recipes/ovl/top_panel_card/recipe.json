@@ -1,0 +1,31 @@
+{
+  "id": "ovl.top_panel_card",
+  "name": "Top panel card",
+  "description": "A glass card in the top band above the speaker's head (y 236-600): optional icon tile, small kicker, a condensed title and one supporting line. The accent edge draws on the key word. The speaker stays visible.",
+  "kind": "live",
+  "category": "ovl",
+  "purpose": ["stat", "product", "place", "explanation", "proof"],
+  "layouts": ["AROLL_TOP_CARD"],
+  "duration": [1.5, 5.0],
+  "props": {
+    "type": "object",
+    "required": ["title"],
+    "properties": {
+      "title": {"type": "string", "maxLength": 32, "description": "Headline, 1-5 words"},
+      "line": {"type": "string", "default": "", "maxLength": 64, "description": "One supporting line"},
+      "kicker": {"type": "string", "default": "", "maxLength": 22, "description": "Small caps label above the title"},
+      "icon": {"type": "string", "default": "", "maxLength": 40, "description": "Lucide icon name, e.g. 'rocket'; empty = no icon"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the accent edge draws"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "title (req, <=32), line? <=64, kicker? <=22, icon? lucide name, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ovl.lower_label",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["overlay", "card", "top", "fact", "tool"],
+  "source": {"block": "lt-dark-card, macos-notification, liquid-glass-notification (ideas only)", "license": "Apache-2.0", "notes": "VBase original markup; glass card treatment and staggered entrance adapted from the catalog lower-third / notification blocks."}
+}

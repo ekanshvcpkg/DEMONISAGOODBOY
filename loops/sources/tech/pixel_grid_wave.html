@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  VBase scene loop: tech.pixel_grid_wave
+  group=tech  rendered length = duration + 1 s = 9 s (the extra second is the seam crossfade)
+  Look adapted from the HyperFrames catalog block `halftone-field` (Apache-2.0): rewritten as canvas 2D halftone dots whose size follows a radial wave + a diagonal swell (integer frequencies, exactly periodic); dark top third.
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style><style>/* value gain so highlights reach the gradient map's accent/near-white stops */ #root{filter:brightness(1.2)}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+<canvas id="cv" width="1080" height="1920"></canvas>
+
+</div>
+<script>
+(function(){
+  const P=8, W=1080, H=1920;
+  const cv=document.getElementById("cv"); const ctx=cv.getContext("2d",{alpha:false});
+
+  // seeded PRNG (mulberry32) + helpers
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const TAU=Math.PI*2;
+  function hash(n){ let x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+  function smooth(e0,e1,x){ x=Math.min(1,Math.max(0,(x-e0)/(e1-e0))); return x*x*(3-2*x); }
+  function mod(a,b){ return ((a%b)+b)%b; }
+
+  const S = 27;
+  function draw(t){
+    ctx.fillStyle = "#020202"; ctx.fillRect(0,0,W,H);
+    const a = TAU*t/P;
+    const cx = W*0.5, cy = H*0.62;
+    for (let y=S/2; y<H; y+=S){
+      for (let x=S/2; x<W; x+=S){
+        const r = Math.hypot(x-cx, (y-cy)*0.9)/W;
+        const w1 = 0.5+0.5*Math.sin(r*TAU*3.2 - 2*a);
+        const w2 = 0.5+0.5*Math.sin((x/W*0.8 + y/H*0.6)*TAU*1.5 + a);
+        let v = 0.65*w1*Math.exp(-r*1.6) + 0.35*w2*0.6;
+        v *= smooth(0.12, 0.42, y/H);
+        const rad = 1.0 + 11.5*Math.pow(v, 1.4);
+        const b = 0.25 + 0.75*v;
+        ctx.fillStyle = `rgba(255,255,255,${b})`;
+        ctx.beginPath(); ctx.arc(x, y, rad, 0, TAU); ctx.fill();
+      }
+    }
+  }
+
+  // body defines draw(t)
+  window.__vbRender=draw;
+  window.addEventListener("hf-seek",e=>draw(e.detail.time));
+  draw(0);
+  const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:9,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;
+})();
+</script>
+</body></html>

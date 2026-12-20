@@ -1,0 +1,5 @@
+[
+  {"value": 30, "unit": "MINS", "label": "everyday"},
+  {"value": "1L", "prefix": "₹", "unit": "/MONTH", "label": "starting salary"},
+  {"value": 3, "unit": "SKILLS", "label": "that pay in 2026"}
+]

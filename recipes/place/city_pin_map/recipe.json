@@ -1,0 +1,44 @@
+{
+  "id": "place.city_pin_map",
+  "name": "City pin map",
+  "description": "Stylised dark dot-matrix map that zooms in toward one or more cities; pins drop with labels and a targeting reticle locks on. Never pretends to be real footage.",
+  "kind": "live",
+  "category": "place",
+  "purpose": ["place"],
+  "layouts": ["FULL_BROLL"],
+  "duration": [1.2, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["cities"],
+    "properties": {
+      "cities": {
+        "type": "array", "minItems": 1, "maxItems": 5,
+        "description": "Known city names ('Pune', 'Bengaluru, India') or {label, city} or {label, lat, lon}",
+        "items": {
+          "anyOf": [
+            {"type": "string", "minLength": 1, "maxLength": 40},
+            {"type": "object", "properties": {
+              "label": {"type": "string", "minLength": 1, "maxLength": 22},
+              "city": {"type": "string", "maxLength": 40},
+              "lat": {"type": "number", "minimum": -85, "maximum": 85},
+              "lon": {"type": "number", "minimum": -180, "maximum": 180}
+            }, "additionalProperties": false}
+          ]
+        }
+      },
+      "title": {"type": "string", "default": "", "maxLength": 18, "description": "Big heading; defaults to the city name when there is one city"},
+      "kicker": {"type": "string", "default": "", "maxLength": 24, "description": "Small caps line above the heading; defaults to the country"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the pins drop"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "cities [city str | {label, city?|lat+lon?}] (1-5, req), title? str<=18, kicker? str<=24, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "place.skyline_svg",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["place", "city", "map", "pin", "location", "travel"],
+  "source": {"block": "world-map, spain-map", "license": "Apache-2.0", "notes": "Idea from world-map/spain-map (d3 + topojson); VBase bakes static SVG at build time (Natural Earth via world-atlas) with dot-matrix land, own pins, reticle and camera."}
+}

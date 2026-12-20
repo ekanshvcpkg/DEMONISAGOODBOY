@@ -1,0 +1,28 @@
+{
+  "keep": {"drop_word_ids": ["w13", "w33-w35", "w46"], "dramatic_pause_after": "w63", "hook_hoist": null},
+  "theme": {"topic": "three skills that pay one lakh a month", "tone": "urgent", "accent_override": null,
+            "look_candidates": ["redroom", "constellation", "slate"]},
+  "title_card": {"text": "THE ₹1L/MONTH SKILLS NOBODY TEACHES YOU", "until_word": "w12"},
+  "beats": [
+    {"id": "b1", "from": "w1", "to": "w12", "purpose": "hook", "layout": "AROLL_TEXT_BEHIND", "visual": {"recipe": "aroll.text_behind_head"},
+     "emphasis": ["w12"], "behind_head": ["w12"]},
+    {"id": "b2", "from": "w14", "to": "w19", "purpose": "mood", "layout": "FULL_BROLL", "visual": {"recipe": null, "loop": "mood.dark_room_godrays"},
+     "emphasis": ["w18"]},
+    {"id": "b3", "from": "w20", "to": "w23", "purpose": "list_item", "layout": "FULL_GRAPHIC",
+     "visual": {"recipe": "chapter.red_room_cards", "props": {"items": ["Excel", "SQL", "Python"], "active": 1, "land_at": "w23"}}, "emphasis": ["w23"]},
+    {"id": "b4", "from": "w24", "to": "w32", "purpose": "stat", "layout": "FULL_GRAPHIC",
+     "visual": {"recipe": "data.big_number", "props": {"value": 30, "unit": "MINS", "label": "every day", "land_at": "w29"}}, "emphasis": ["w29"]},
+    {"id": "b5", "from": "w36", "to": "w39", "purpose": "list_item", "layout": "FULL_GRAPHIC",
+     "visual": {"recipe": "chapter.red_room_cards", "props": {"items": ["Excel", "SQL", "Python"], "active": 2, "land_at": "w39"}}, "emphasis": ["w39"]},
+    {"id": "b6", "from": "w40", "to": "w45", "purpose": "explanation", "layout": "FULL_BROLL",
+     "visual": {"recipe": "ui.table_card", "props": {"columns": ["Team", "Uses SQL"], "rows": [["Analytics", "Daily"], ["Product", "Weekly"], ["Finance", "Daily"]],
+                "title": "Every data team", "highlight_row": 1, "land_at": "w44"}}, "emphasis": ["w44"]},
+    {"id": "b7", "from": "w47", "to": "w50", "purpose": "list_item", "layout": "FULL_GRAPHIC",
+     "visual": {"recipe": "chapter.red_room_cards", "props": {"items": ["Excel", "SQL", "Python"], "active": 3, "land_at": "w50"}}, "emphasis": ["w50"]},
+    {"id": "b8", "from": "w51", "to": "w63", "purpose": "place", "layout": "FULL_BROLL",
+     "visual": {"recipe": "place.city_pin_map", "props": {"cities": ["Bangalore", "Dubai", "London"], "title": "Hiring now", "land_at": "w56"}}, "emphasis": ["w58"]},
+    {"id": "b9", "from": "w64", "to": "w70", "purpose": "cta", "layout": "AROLL_FULL", "visual": {"recipe": null}, "emphasis": ["w64"]}
+  ],
+  "cta": {"type": "comment", "text": "Which skill are you starting with?", "from": "w64"},
+  "summary": "Hand-written sample plan for the synthetic fixture (what the orchestrator's single pass produces)."
+}

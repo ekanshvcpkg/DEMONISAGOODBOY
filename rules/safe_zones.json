@@ -1,0 +1,11 @@
+{
+  "_doc": "Conservative 9:16 safe zone for Shorts, Reels and X (§12.3). Pixels at 1080x1920. Nothing readable outside it.",
+  "9:16": {
+    "width": 1080, "height": 1920,
+    "top": 220, "bottom_y": 1470, "left": 35, "right": 35,
+    "right_rail": {"x_from": 980, "y_from": 1155},
+    "caption_band": {"y0": 950, "y1": 1300},
+    "face_margin": 0.06,
+    "top_card_max_h": 384
+  }
+}

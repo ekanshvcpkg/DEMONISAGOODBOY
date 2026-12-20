@@ -1,0 +1,36 @@
+{
+  "id": "data.line_trend",
+  "name": "Line trend",
+  "description": "A glowing line chart draws left to right (rise or decline) with a light-filled area beneath; on the spoken word the end point flares and a value callout with the % change pops in.",
+  "kind": "live",
+  "category": "data",
+  "purpose": ["stat", "number", "trend"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.8, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["values"],
+    "properties": {
+      "values": {"type": "array", "minItems": 2, "maxItems": 12, "items": {"type": "number"}, "description": "Series in order; the shape is what matters"},
+      "prefix": {"type": "string", "default": "", "maxLength": 3},
+      "suffix": {"type": "string", "default": "", "maxLength": 4},
+      "title": {"type": "string", "default": "", "maxLength": 30},
+      "kicker": {"type": "string", "default": "", "maxLength": 24},
+      "start_label": {"type": "string", "default": "", "maxLength": 10, "description": "x label at the left: '2019'"},
+      "end_label": {"type": "string", "default": "", "maxLength": 10, "description": "x label at the right: 'NOW'"},
+      "callout": {"type": "string", "default": "", "maxLength": 10, "description": "Override the end value text"},
+      "show_change": {"type": "boolean", "default": true, "description": "Show the % change chip"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the line reaches the end"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "values [num] 2-12 (req), prefix?, suffix?, title?, kicker?, start_label?, end_label?, callout?, show_change?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "data.bar_compare",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["trend", "line", "growth", "decline", "chart"],
+  "source": {"block": "mk-line-graph, data-chart", "license": "Apache-2.0", "notes": "VBase original SVG; line draw + riding end dot + dim axes hierarchy adapted from mk-line-graph"}
+}

@@ -1,0 +1,5 @@
+[
+  {"items": ["Dubai", "Bangalore", "Singapore", "Sydney"], "active": 2, "title": "Where the jobs are"},
+  {"items": [{"label": "Silicon Valley", "city": "San Jose"}, {"label": "New York City", "city": "New York"}, "London", "Berlin", {"label": "Tel Aviv-Yafo", "city": "Tel Aviv"}, "Bengaluru", {"label": "Somewhere new", "lat": -33.45, "lon": -70.66}], "active": 6, "title": "Seven startup hubs to watch"},
+  {"items": ["Atlantis", "Pune"], "active": 1}
+]

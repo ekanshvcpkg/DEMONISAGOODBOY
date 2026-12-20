@@ -1,0 +1,5 @@
+[
+  {"steps": [{"label": "Record one take", "icon": "video"}, {"label": "AI cuts the dead air", "icon": "scissors"}, {"label": "Post every day", "icon": "rocket"}], "title": "How the workflow runs"},
+  {"steps": [{"label": "Find a painful problem", "icon": "search"}, {"label": "Talk to twenty real users", "icon": "users"}, {"label": "Build the smallest fix", "icon": "wrench"}, {"label": "Charge from the first day", "icon": "money"}, {"label": "Repeat what actually works", "icon": "no-such-icon"}], "title": "Five steps to first revenue"},
+  {"steps": [{"label": "Learn"}, {"label": "Earn"}]}
+]

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "critic/fixes.json (§14.2)",
+  "type": "object",
+  "required": [
+    "round",
+    "scores",
+    "fixes"
+  ],
+  "properties": {
+    "round": {
+      "type": "integer"
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 5
+      }
+    },
+    "fixes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "beat",
+          "problem",
+          "fix"
+        ],
+        "properties": {
+          "beat": {
+            "type": "string"
+          },
+          "problem": {
+            "type": "string"
+          },
+          "fix": {
+            "enum": [
+              "props",
+              "recipe",
+              "layout",
+              "timing"
+            ]
+          },
+          "set": {
+            "type": "object"
+          },
+          "recipe": {
+            "type": "string"
+          },
+          "layout": {
+            "enum": [
+              "AROLL_FULL",
+              "AROLL_PUNCHIN",
+              "AROLL_TEXT_BEHIND",
+              "AROLL_TOP_CARD",
+              "AROLL_LOWER_LABEL",
+              "FULL_BROLL",
+              "FULL_GRAPHIC",
+              "BROLL_WITH_VOICE_CAPTIONS",
+              "SPLIT"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

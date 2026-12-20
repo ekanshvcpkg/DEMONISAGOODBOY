@@ -1,0 +1,31 @@
+{
+  "id": "cta.follow_card",
+  "name": "Follow CTA card",
+  "description": "Generic follow card in the lower area (y ~1230-1450): initials avatar with an accent ring that draws, name + @handle + one line, and a Follow button that gets pressed on the key word (squash, accent fill, ripple, label flips to Following). No platform branding. Transparent root.",
+  "kind": "live",
+  "category": "cta",
+  "purpose": ["cta"],
+  "layouts": ["AROLL_FULL"],
+  "duration": [2.0, 6.0],
+  "props": {
+    "type": "object",
+    "required": ["handle"],
+    "properties": {
+      "handle": {"type": "string", "maxLength": 24, "description": "Handle without or with @, e.g. 'mayabuilds'"},
+      "name": {"type": "string", "default": "", "maxLength": 28, "description": "Display name"},
+      "initials": {"type": "string", "default": "", "maxLength": 3, "description": "Avatar initials; empty = from name/handle"},
+      "line": {"type": "string", "default": "", "maxLength": 44, "description": "One line why to follow, e.g. 'A new money breakdown every week'"},
+      "press_at": {"type": ["string", "null"], "default": null, "description": "word id where the Follow button is pressed"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "handle (req, <=24), name? <=28, initials? <=3, line? <=44, press_at? word",
+  "key_moment_prop": "press_at",
+  "fallback": "cta.comment_card",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["cta", "follow", "subscribe", "profile", "end"],
+  "source": {"block": "instagram-follow, tiktok-follow (motion only)", "license": "Apache-2.0", "notes": "Press/fill/label-flip timing studied from the catalog follow blocks; markup, look and avatar are VBase-generic (no platform UI or colours)."}
+}

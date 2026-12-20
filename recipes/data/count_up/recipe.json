@@ -1,0 +1,33 @@
+{
+  "id": "data.count_up",
+  "name": "Count up",
+  "description": "A number rolls up from zero to its value while a tick ruler fills beneath it; it lands on the spoken word with a glint, then the unit and label settle. Use for growth, money, totals.",
+  "kind": "live",
+  "category": "data",
+  "purpose": ["stat", "number"],
+  "layouts": ["FULL_GRAPHIC", "AROLL_TOP_CARD"],
+  "duration": [1.4, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["value"],
+    "properties": {
+      "value": {"type": ["number", "string"], "description": "Target as said: 1000, 2.5, '1.5L', '$2.4M', '75%'"},
+      "prefix": {"type": "string", "default": "", "maxLength": 3, "description": "Currency/sign: ₹ $ € £ +"},
+      "unit": {"type": "string", "default": "", "maxLength": 12, "description": "Word under the number: SUBSCRIBERS, /MONTH"},
+      "label": {"type": "string", "default": "", "maxLength": 32, "description": "Short line under it"},
+      "kicker": {"type": "string", "default": "", "maxLength": 24, "description": "Small mono caps line above"},
+      "from": {"type": "number", "default": 0, "description": "Start value of the roll"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the count lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "value (num|str, req), prefix?, unit?, label?, kicker?, from?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "data.big_number",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": "mood.dust_particles",
+  "tags": ["number", "count", "money", "growth", "stat"],
+  "source": {"block": "apple-money-count, mk-progress-stat", "license": "Apache-2.0", "notes": "VBase original markup; count-up + same-ease track fill idea from mk-progress-stat, money roll pacing from apple-money-count"}
+}

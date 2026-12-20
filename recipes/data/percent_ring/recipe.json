@@ -1,0 +1,30 @@
+{
+  "id": "data.percent_ring",
+  "name": "Percent ring",
+  "description": "A glowing ring sweeps to a percent around a big centre number that counts with it ('92% of startups'). The ring closes on the spoken word.",
+  "kind": "live",
+  "category": "data",
+  "purpose": ["stat", "number", "progress"],
+  "layouts": ["FULL_GRAPHIC", "AROLL_TOP_CARD"],
+  "duration": [1.4, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["percent"],
+    "properties": {
+      "percent": {"type": "number", "minimum": 0, "maximum": 100, "description": "0-100"},
+      "label": {"type": "string", "default": "", "maxLength": 40, "description": "What it is: 'of startups fail'"},
+      "kicker": {"type": "string", "default": "", "maxLength": 24, "description": "Small mono caps line on top"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the ring lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "percent (0-100, req), label?, kicker?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "data.progress_stat",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["percent", "ring", "share", "ratio", "stat"],
+  "source": {"block": "mk-progress-stat, sdf-iris (ideas)", "license": "Apache-2.0", "notes": "VBase original SVG ring; count-up synced to the arc on the same ease (mk-progress-stat), iris/halo idea from sdf-iris"}
+}

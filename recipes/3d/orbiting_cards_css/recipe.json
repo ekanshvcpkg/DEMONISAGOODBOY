@@ -1,0 +1,40 @@
+{
+  "id": "3d.orbiting_cards_css",
+  "name": "Orbiting cards (CSS 3D)",
+  "description": "A glowing hub with a central word (and optional icon); 3-6 small glass cards fly out and orbit it on a tilted 3D ellipse, passing in front of and behind the hub (real depth sorting). Good for 'everything connects to X' / ecosystems / the parts of one idea. Runs anywhere (no GPU).",
+  "kind": "live",
+  "category": "3d",
+  "purpose": ["explanation", "product", "list_item", "concept"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [2.0, 6.0],
+  "props": {
+    "type": "object",
+    "required": ["center", "cards"],
+    "properties": {
+      "center": {"type": "string", "maxLength": 12, "description": "Hub word, e.g. 'AI', 'MONEY'"},
+      "center_icon": {"type": "string", "default": "", "maxLength": 40, "description": "Optional Lucide icon above the hub word"},
+      "cards": {
+        "type": "array", "minItems": 3, "maxItems": 6,
+        "items": {
+          "type": "object", "required": ["title"],
+          "properties": {
+            "title": {"type": "string", "maxLength": 18},
+            "icon": {"type": "string", "default": "", "maxLength": 40}
+          },
+          "additionalProperties": false
+        }
+      },
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the last card reaches its orbit"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "center (req, <=12), center_icon?, cards [{title<=18, icon?}] x3-6 (req), land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ovl.side_callout",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": "tech.node_network_drift",
+  "tags": ["3d", "orbit", "hub", "ecosystem", "connect"],
+  "source": {"block": "orbit-card, carousel-orbit-1..5, constellation-hub (ideas)", "license": "Apache-2.0", "notes": "Orbit path and fly-out timing studied from orbit-card / carousel-orbit; VBase CSS-3D billboard cards on a seeded elliptical orbit."}
+}

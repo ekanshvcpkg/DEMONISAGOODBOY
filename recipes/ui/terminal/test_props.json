@@ -1,0 +1,19 @@
+[
+  {"lines": [
+    {"kind": "cmd", "text": "npm run build"},
+    {"text": "compiling 248 modules..."},
+    {"text": "optimizing images (31 files)"},
+    {"kind": "ok", "text": "built in 1.8s — 94% smaller"}
+  ]},
+  {"title": "~/side-hustle/automation", "lines": [
+    {"kind": "cmd", "text": "python scrape_leads.py --city=lisbon --limit=500"},
+    {"text": "fetching page 1/25 ... page 25/25 done"},
+    {"text": "deduplicating 1,284 records against crm export"},
+    {"kind": "err", "text": "skipped 37 rows with missing email addresses"},
+    {"kind": "cmd", "text": "python send_outreach.py --template=intro_v3"},
+    {"text": "queued 1,247 personalised emails for delivery"},
+    {"kind": "ok", "text": "112 replies in 24h — 9.0% reply rate (3x avg)"},
+    {"kind": "cmd", "text": "git commit -am 'ship it'"}
+  ], "key_index": 6},
+  {"lines": [{"kind": "cmd", "text": "ls"}, {"text": "money.txt"}]}
+]

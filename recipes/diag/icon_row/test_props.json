@@ -1,0 +1,5 @@
+[
+  {"items": [{"icon": "book-open", "label": "Read"}, {"icon": "pen-line", "label": "Write"}, {"icon": "rocket", "label": "Ship"}], "title": "The only loop that works", "kicker": "Daily system"},
+  {"items": [{"icon": "brain", "label": "Deep focus"}, {"icon": "clock", "label": "Time blocks"}, {"icon": "dumbbell", "label": "Exercise"}, {"icon": "moon", "label": "Sleep 8 hours"}, {"icon": "not-a-real-icon", "label": "Consistency"}], "title": "Five habits of top performers", "kicker": "Backed by research", "active": 4},
+  {"items": [{"icon": "ai", "label": "AI"}, {"icon": "money", "label": "Money"}]}
+]

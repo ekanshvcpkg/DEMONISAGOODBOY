@@ -1,0 +1,5 @@
+[
+  {"from": "Delhi", "to": "Dubai", "kicker": "The move"},
+  {"from": {"label": "Thiruvananthapuram", "city": "Trivandrum"}, "to": {"label": "San Francisco", "city": "San Francisco"}, "kicker": "Kerala to the Valley", "from_label": "Trivandrum", "to_label": "San Francisco"},
+  {"from": "Hometown", "to": "Toronto"}
+]

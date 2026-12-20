@@ -1,0 +1,28 @@
+{
+  "id": "hook.title_card",
+  "name": "Hook title card",
+  "description": "The title card over the hook: 6-9 words (never the spoken words) in the top band above the face (y 230-560). The key word(s) are huge condensed caps in the accent colour, the rest smaller caps; everything is on screen by 0.3 s (blur-pop + slam), then a slow push. Transparent root: an overlay, not a text card.",
+  "kind": "live",
+  "category": "hook",
+  "purpose": ["hook"],
+  "layouts": ["AROLL_TEXT_BEHIND", "AROLL_FULL"],
+  "duration": [1.5, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["text"],
+    "properties": {
+      "text": {"type": "string", "maxLength": 64, "description": "6-9 words, NOT the spoken line"},
+      "highlight": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 11}, "maxItems": 3, "default": [], "description": "0-based indices of the key word(s) set huge; empty = auto (a word with a digit, else the longest)"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "text (req, 6-9 words, <=64, not the spoken words), highlight? [word indices, <=3]",
+  "key_moment_prop": null,
+  "fallback": "ovl.top_panel_card",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["hook", "title", "intro", "headline", "opener"],
+  "source": {"block": "yt-prism-title, hw-title, glass-shard-title (ideas only)", "license": "Apache-2.0", "notes": "VBase original: mixed-scale headline packed at build time with real font metrics; blur-pop/slam entrance from the house motion study."}
+}

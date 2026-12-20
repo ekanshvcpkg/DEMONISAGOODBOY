@@ -1,0 +1,5 @@
+[
+  {"title": "Side hustle income", "subtitle": "month 6 · avg per week", "columns": ["Hustle", "Hours", "Income"], "rows": [["Freelance design", "12h", "$640"], ["Tutoring", "8h", "$320"], ["Short-form editing", "10h", "$1,150"], ["Reselling", "15h", "$410"]], "highlight_row": 2, "icon": "wallet"},
+  {"title": "Where your salary goes furthest in 2026", "subtitle": "2026 survey · 12,400 people asked", "columns": ["City name", "Avg rent/mo", "Salary/mo", "Left over"], "rows": [["San Francisco CA", "$3,450", "$9,800", "$6,350"], ["Austin Texas", "$1,780", "$7,100", "$5,320"], ["Lisbon Portugal", "€1,250", "€3,100", "€1,850"], ["Bangalore India", "₹38,000", "₹2,10,000", "₹1,72,000"], ["Mexico City", "$980", "$2,900", "$1,920"], ["Remote anywhere", "varies a lot", "$6,500", "the most freedom"]], "highlight_row": 1, "highlight_col": 3},
+  {"columns": ["Plan", "Price"], "rows": [["Free", "$0"], ["Pro", "$12"]]}
+]

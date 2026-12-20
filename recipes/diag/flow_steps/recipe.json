@@ -1,0 +1,40 @@
+{
+  "id": "diag.flow_steps",
+  "name": "Flow steps",
+  "description": "A vertical flow of 2-5 glass step cards joined by arrows that draw down with a travelling light pulse; the final step lands in the accent on the spoken word. Use for processes, pipelines, 'how it works'.",
+  "kind": "live",
+  "category": "diag",
+  "purpose": ["explanation", "concept", "process"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.6, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["steps"],
+    "properties": {
+      "steps": {
+        "type": "array", "minItems": 2, "maxItems": 5,
+        "items": {
+          "type": "object",
+          "required": ["label"],
+          "properties": {
+            "label": {"type": "string", "maxLength": 26},
+            "icon": {"type": "string", "default": "", "maxLength": 40, "description": "optional Lucide name; empty shows the step number"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "title": {"type": "string", "default": "", "maxLength": 28},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the final step lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "steps [{label<=26, icon? lucide}] 2-5 (req), title?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "diag.timeline",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["process", "flow", "steps", "pipeline", "how"],
+  "source": {"block": "flowchart-vertical, flowchart", "license": "Apache-2.0", "notes": "VBase original markup; node pop (back.out) + connector stroke draw timing adapted from flowchart-vertical"}
+}

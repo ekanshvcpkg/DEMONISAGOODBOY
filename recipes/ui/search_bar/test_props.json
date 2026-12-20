@@ -1,0 +1,33 @@
+[
+ {
+  "query": "how to make money",
+  "suggestions": [
+   "how to make money online",
+   "how to make money as a teen",
+   "how to make money fast",
+   "how to make money with ai"
+  ],
+  "key_index": 3,
+  "trending": true
+ },
+ {
+  "query": "why does everyone want to learn",
+  "placeholder": "Ask or search anything",
+  "suggestions": [
+   "why does everyone want to learn AI now",
+   "why does everyone want to learn to code",
+   "why does everyone want to learn Spanish",
+   "why does everyone want to learn chess in 26",
+   "why does everyone want to learn the piano"
+  ],
+  "key_index": 4
+ },
+ {
+  "query": "side hustle",
+  "suggestions": [
+   "side hustle ideas",
+   "side hustle for students",
+   "side hustle from home"
+  ]
+ }
+]

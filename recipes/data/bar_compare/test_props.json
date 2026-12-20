@@ -1,0 +1,5 @@
+[
+  {"items": [{"label": "Freelancing", "value": 85}, {"label": "Full-time job", "value": 42}, {"label": "YouTube", "value": 120}], "prefix": "₹", "suffix": "K", "title": "Monthly income after year one"},
+  {"items": [{"label": "Python developer", "value": 1450000}, {"label": "Data analyst", "value": 920000}, {"label": "UX designer", "value": 1100000}, {"label": "Cloud engineer", "value": 1800000}, {"label": "Product manager", "value": 1650000}], "prefix": "$", "title": "Average pay, five roles, 2026", "highlight": 3},
+  {"items": [{"label": "Reading", "value": 12}, {"label": "Video", "value": 64}]}
+]

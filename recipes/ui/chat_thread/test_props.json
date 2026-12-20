@@ -1,0 +1,67 @@
+[
+ {
+  "name": "Maya Chen",
+  "messages": [
+   {
+    "from": "them",
+    "text": "hey, did you see the numbers?"
+   },
+   {
+    "from": "me",
+    "text": "no, what happened"
+   },
+   {
+    "from": "them",
+    "text": "we did 40k in one week"
+   },
+   {
+    "from": "them",
+    "text": "from ONE short video"
+   }
+  ]
+ },
+ {
+  "name": "Alexandria Montgomery",
+  "status": "last seen at 11:58 P",
+  "time": "Tuesday 11:58 PM",
+  "messages": [
+   {
+    "from": "them",
+    "text": "Honestly I think the biggest mistake people make is waiting until they feel ready to star."
+   },
+   {
+    "from": "me",
+    "text": "So what would you do differently if you had to start again from zero tomorrow morning?"
+   },
+   {
+    "from": "them",
+    "text": "I'd post every single day for ninety days and ignore the view count completely, no matter."
+   },
+   {
+    "from": "me",
+    "text": "That sounds brutal but it actually makes a lot of sense when you put it that way."
+   },
+   {
+    "from": "them",
+    "text": "Consistency beats talent when talent refuses to show up. Every. Single. Time. No exceptio."
+   },
+   {
+    "from": "me",
+    "text": "ok I'm in, starting tomorrow"
+   }
+  ],
+  "key_index": 4
+ },
+ {
+  "messages": [
+   {
+    "from": "me",
+    "text": "can you start monday?"
+   },
+   {
+    "from": "them",
+    "text": "yes"
+   }
+  ]
+ }
+]

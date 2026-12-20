@@ -1,0 +1,31 @@
+{
+  "id": "ovl.side_callout",
+  "name": "Side callout",
+  "description": "A compact glass callout card on the lower left with an accent pointer line that draws up to a point beside the speaker (shoulder/hand), anchor dot pulses. Icon tile, bold title, 1-3 short lines. Transparent root; never over the face or the right rail.",
+  "kind": "live",
+  "category": "ovl",
+  "purpose": ["explanation", "product", "proof", "stat", "place"],
+  "layouts": ["AROLL_LOWER_LABEL"],
+  "duration": [1.8, 6.0],
+  "props": {
+    "type": "object",
+    "required": ["title"],
+    "properties": {
+      "title": {"type": "string", "maxLength": 28, "description": "Short bold title"},
+      "text": {"type": "string", "default": "", "maxLength": 80, "description": "One short explanation, wraps to <= 3 lines"},
+      "icon": {"type": "string", "default": "info", "maxLength": 40, "description": "Lucide icon name"},
+      "point": {"type": "string", "enum": ["up", "right", "none"], "default": "up", "description": "where the pointer line goes: up (to the shoulder), right (beside the hand), none"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the pointer reaches its anchor"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "title (req, <=28), text? <=80, icon? lucide, point? up|right|none, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ovl.lower_label",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["overlay", "callout", "pointer", "annotation", "explain"],
+  "source": {"block": "mk-callout-highlight, lt-dark-card (ideas only)", "license": "Apache-2.0", "notes": "VBase original markup; the pointer draw + anchor pulse idea comes from the catalog callout blocks."}
+}

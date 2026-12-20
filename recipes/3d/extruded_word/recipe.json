@@ -1,0 +1,72 @@
+{
+  "id": "3d.extruded_word",
+  "name": "Extruded word (three.js)",
+  "description": "One word as real extruded, bevelled 3D type (three.js, glyph outlines from the look's own font): letters flip up one by one onto a perspective floor, lit by a key light and an accent rim, the word swings so light runs across the bevels; optional sub line. Needs WebGL; on low-tier machines the engine uses 3d.extruded_word_css.",
+  "kind": "live",
+  "category": "3d",
+  "purpose": [
+    "explanation",
+    "hook",
+    "stat",
+    "product",
+    "mood"
+  ],
+  "layouts": [
+    "FULL_GRAPHIC"
+  ],
+  "duration": [
+    1.8,
+    5.0
+  ],
+  "props": {
+    "type": "object",
+    "required": [
+      "word"
+    ],
+    "properties": {
+      "word": {
+        "type": "string",
+        "maxLength": 12,
+        "description": "One word (or a number), e.g. 'FOCUS', '10X'"
+      },
+      "sub": {
+        "type": "string",
+        "default": "",
+        "maxLength": 40,
+        "description": "Optional short line under the word"
+      },
+      "land_at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "word id where the last letter lands"
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "word (req, <=12), sub? <=40, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "3d.extruded_word_css",
+  "gpu": "webgl",
+  "css3d_fallback": "3d.extruded_word_css",
+  "text_card": false,
+  "loop_bg": "mood.dark_room_godrays",
+  "tags": [
+    "3d",
+    "word",
+    "extruded",
+    "title",
+    "emphasis"
+  ],
+  "source": {
+    "block": "extruded-logo",
+    "license": "Apache-2.0 (block), MIT (three.js)",
+    "notes": "Lighting rig (softbox PMREM environment, rim light) and the per-letter flip-up adapted from the extruded-logo block; glyph outlines come from the local OFL font via fontkit at build time instead of a typeface JSON."
+  },
+  "runtime_files": [
+    "node_modules/three/build/three.module.js",
+    "node_modules/three/build/three.core.js"
+  ]
+}

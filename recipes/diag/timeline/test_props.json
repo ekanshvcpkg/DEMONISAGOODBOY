@@ -1,0 +1,5 @@
+[
+  {"items": [{"date": "2019", "label": "First video, 12 views"}, {"date": "2021", "label": "Quit the day job"}, {"date": "2023", "label": "1 million subscribers"}, {"date": "2025", "label": "Launched the product"}], "title": "Six years in four moments"},
+  {"items": [{"date": "DAY 1", "label": "Write down one clear goal"}, {"date": "DAY 7", "label": "Ship the ugly first version"}, {"date": "DAY 30", "label": "Get the first ten real users"}, {"date": "DAY 60", "label": "Rewrite it from user feedback"}, {"date": "DAY 90", "label": "First paying customer arrives"}, {"date": "MONTH 12", "label": "Profitable and growing slowly"}], "title": "A realistic one-year roadmap", "active": 4},
+  {"items": [{"date": "THEN", "label": "Broke"}, {"date": "NOW", "label": "Free"}]}
+]

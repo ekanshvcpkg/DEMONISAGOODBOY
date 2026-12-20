@@ -1,0 +1,31 @@
+{
+  "id": "ui.ai_answer",
+  "name": "AI answer",
+  "description": "A generic AI-assistant card: the question types into a prompt field, a short thinking shimmer, then the answer streams in word by word; one key phrase gets an accent marker sweep. For 'I asked AI...', tool demos, explanations.",
+  "kind": "live",
+  "category": "ui",
+  "purpose": ["tool", "app", "explanation", "proof"],
+  "layouts": ["FULL_BROLL", "AROLL_TOP_CARD"],
+  "duration": [2.0, 6.0],
+  "props": {
+    "type": "object",
+    "required": ["question", "answer"],
+    "properties": {
+      "question": {"type": "string", "minLength": 1, "maxLength": 80, "description": "The prompt as typed"},
+      "answer": {"type": "string", "minLength": 1, "maxLength": 220, "description": "The streamed answer (1-3 short sentences)"},
+      "highlight": {"type": "string", "default": "", "maxLength": 40, "description": "Exact words from the answer to mark in the accent colour"},
+      "app_name": {"type": "string", "default": "Assistant", "maxLength": 18, "description": "Generic assistant name (never a real brand)"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the highlight sweeps (never before its words stream in)"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "question<=80 (req), answer<=220 (req), highlight? exact words from answer, app_name?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ui.search_bar",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["ai", "assistant", "prompt", "answer", "chatbot", "tool"],
+  "source": {"block": "ai-chat-reveal, claude-exchange, chatgpt-exchange (motion only)", "license": "Apache-2.0", "notes": "Typing key-gap rhythm, send beat and grey-to-ink word streaming adapted from ai-chat-reveal; VBase original, unbranded assistant chrome (generic sparkle orb)."}
+}

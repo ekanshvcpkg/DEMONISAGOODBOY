@@ -1,0 +1,7 @@
+{
+  "name": "vbase",
+  "version": "0.1.0",
+  "description": "VBase turns a raw talking-head video into a high-retention YouTube Short / X video: tight cuts, word-by-word captions, chapter maps, B-roll from a tested recipe library, music, a loud clean master and a CTA. Runs locally, no API key.",
+  "author": { "name": "VBase" },
+  "keywords": ["video", "shorts", "editing", "hyperframes", "captions"]
+}

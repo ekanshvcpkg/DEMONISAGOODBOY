@@ -1,0 +1,30 @@
+{
+  "id": "chapter.split_flap_list",
+  "name": "Split-flap list",
+  "description": "Recurring chapter map: the list on a split-flap departure board. Rows clatter in; each return, the next row re-flips through the drum and lands lit in the accent.",
+  "kind": "live",
+  "category": "chapter",
+  "purpose": ["list_item", "chapter"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.2, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["items", "active"],
+    "properties": {
+      "items": {"type": "array", "minItems": 2, "maxItems": 7, "items": {"type": "string", "minLength": 1, "maxLength": 14}, "description": "The full list, short labels (board cells), shown uppercase"},
+      "active": {"type": "integer", "minimum": 1, "maximum": 7, "description": "1-based index of the item being introduced now"},
+      "title": {"type": "string", "default": "", "maxLength": 28, "description": "Small caps kicker above the board, e.g. 'cities hiring now'"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the active row lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "items [str<=14] (2-7, full list, req), active int 1-based (req), title? str<=28, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "chapter.red_room_cards",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["chapter", "list", "split flap", "departures", "board", "travel"],
+  "source": {"block": "split-flap-board", "license": "Apache-2.0", "notes": "Adapted: flap geometry, two-leaf fall (theta = 180 p^2) and seek-safe paint(t) driven by a property setter; VBase adds multi-row board, seeded per-cell drum sequences and the accent re-flip."}
+}

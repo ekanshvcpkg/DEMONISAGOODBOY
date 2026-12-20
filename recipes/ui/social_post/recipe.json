@@ -1,0 +1,35 @@
+{
+  "id": "ui.social_post",
+  "name": "Social post",
+  "description": "A generic social media post card (initials avatar, name, handle, post text, engagement row). Text cascades in, counts tick up and the like heart pops in the accent colour. For quoting a viral post, a tweet-style claim, a comment, social proof. Unbranded.",
+  "kind": "live",
+  "category": "ui",
+  "purpose": ["quote", "proof", "news", "story"],
+  "layouts": ["FULL_BROLL", "AROLL_TOP_CARD"],
+  "duration": [2.0, 5.5],
+  "props": {
+    "type": "object",
+    "required": ["text"],
+    "properties": {
+      "text": {"type": "string", "minLength": 1, "maxLength": 220},
+      "name": {"type": "string", "default": "Jordan Blake", "maxLength": 24},
+      "handle": {"type": "string", "default": "", "maxLength": 22, "description": "without @"},
+      "time": {"type": "string", "default": "2h", "maxLength": 10},
+      "verified": {"type": "boolean", "default": false},
+      "likes": {"type": "integer", "default": 12400, "minimum": 0},
+      "comments": {"type": "integer", "default": 418, "minimum": 0},
+      "reposts": {"type": "integer", "default": 2100, "minimum": 0},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the heart pops"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "text<=220 (req), name?, handle?, time?, verified?, likes?, comments?, reposts?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ui.chat_thread",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["post", "social", "tweet", "viral", "quote", "likes"],
+  "source": {"block": "x-post, reddit-post (motion only)", "license": "Apache-2.0", "notes": "Count-up + like pop beat from x-post; VBase original unbranded post chrome."}
+}

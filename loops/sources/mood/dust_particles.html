@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  VBase scene loop: mood.dust_particles
+  group=mood  rendered length = duration + 1 s = 9 s (the extra second is the seam crossfade)
+  Self-made (VBase) canvas 2D: seeded dust motes at three depths (sharp far specks, soft near bokeh) drifting through a soft diagonal light shaft. Each mote fades in and out over one period at its own phase, so the loop is exactly periodic.
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style><style>/* value gain so highlights reach the gradient map's accent/near-white stops */ #root{filter:brightness(2.2)}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+<canvas id="cv" width="1080" height="1920"></canvas>
+
+</div>
+<script>
+(function(){
+  const P=8, W=1080, H=1920;
+  const cv=document.getElementById("cv"); const ctx=cv.getContext("2d",{alpha:false});
+
+  // seeded PRNG (mulberry32) + helpers
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const TAU=Math.PI*2;
+  function hash(n){ let x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+  function smooth(e0,e1,x){ x=Math.min(1,Math.max(0,(x-e0)/(e1-e0))); return x*x*(3-2*x); }
+  function mod(a,b){ return ((a%b)+b)%b; }
+
+  const rnd = mulberry32(42);
+  const motes = [];
+  for (let i=0;i<520;i++){
+    const z = Math.pow(rnd(), 1.6);              // 0 far .. 1 near
+    motes.push({x:rnd()*W, y:rnd()*H, z, ph:rnd(), vx:(rnd()-0.5)*40*(0.4+z), vy:-(8+rnd()*30)*(0.4+z), w:rnd()*TAU, k:1+Math.floor(rnd()*2)});
+  }
+  motes.sort((a,b)=>a.z-b.z);
+  // pre-rendered soft sprite
+  const spr = document.createElement("canvas"); spr.width = spr.height = 128;
+  const sc = spr.getContext("2d"); const gr = sc.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,"rgba(255,255,255,1)"); gr.addColorStop(0.35,"rgba(255,255,255,.55)"); gr.addColorStop(1,"rgba(255,255,255,0)");
+  sc.fillStyle = gr; sc.fillRect(0,0,128,128);
+  function shaft(x,y){ // distance to the light shaft axis (from top-left toward lower-right)
+    const d = ((x/W)*0.84 - (y/H)*0.54 + 0.06);
+    return Math.exp(-Math.pow(d/0.20,2));
+  }
+  function draw(t){
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#030303"; ctx.fillRect(0,0,W,H);
+    // soft shaft
+    ctx.save(); ctx.translate(W*0.15, -H*0.05); ctx.rotate(0.55); ctx.translate(0, -H);
+    const lg = ctx.createLinearGradient(-420,0,420,0);
+    lg.addColorStop(0,"rgba(255,255,255,0)"); lg.addColorStop(0.5,"rgba(255,255,255,.20)"); lg.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle = lg; ctx.fillRect(-420,0,840,H*2.8); ctx.restore();
+    const a = TAU*t/P;
+    ctx.globalCompositeOperation = "lighter";
+    for (const m of motes){
+      const u = mod(t/P + m.ph, 1);               // own life phase
+      const env = Math.pow(Math.sin(Math.PI*u), 2);
+      const life = (u-0.5)*P;
+      let x = m.x + m.vx*life + 14*Math.sin(a*m.k + m.w);
+      let y = m.y + m.vy*life + 10*Math.cos(a*m.k + m.w*1.7);
+      x = mod(x, W+80)-40; y = mod(y, H+80)-40;
+      const lit = 0.12 + 0.88*shaft(x,y);
+      const fade = 1 - 0.85*smooth(0.62, 0.95, y/H);
+      const r = 1.6 + 11*m.z*m.z + 2.5*m.z;
+      const al = 1.8*env*lit*fade*(0.45 + 0.55*(1-m.z*0.6))*(m.z>0.8 ? 0.4 : 1);
+      if (al < 0.01) continue;
+      ctx.globalAlpha = Math.min(1, al);
+      ctx.drawImage(spr, x-r*2, y-r*2, r*4, r*4);
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+    const vg = ctx.createRadialGradient(W*0.45,H*0.4,H*0.2,W*0.5,H*0.5,H*0.75);
+    vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.6)");
+    ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+  }
+
+  // body defines draw(t)
+  window.__vbRender=draw;
+  window.addEventListener("hf-seek",e=>draw(e.detail.time));
+  draw(0);
+  const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:9,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;
+})();
+</script>
+</body></html>

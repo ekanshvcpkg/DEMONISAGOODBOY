@@ -1,0 +1,31 @@
+{
+  "id": "place.country_highlight",
+  "name": "Country highlight",
+  "description": "Stylised dark dot-matrix map pulls in on one country; on the key word it floods with the accent from its centre, its dots ignite and the name lands big above.",
+  "kind": "live",
+  "category": "place",
+  "purpose": ["place"],
+  "layouts": ["FULL_BROLL"],
+  "duration": [1.2, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["country"],
+    "properties": {
+      "country": {"type": "string", "minLength": 2, "maxLength": 40, "description": "Country name, common alias ('UAE', 'USA', 'UK') or ISO-A3 code"},
+      "label": {"type": "string", "default": "", "maxLength": 18, "description": "Display name override (defaults to the country name)"},
+      "kicker": {"type": "string", "default": "", "maxLength": 24, "description": "Small caps line above the name"},
+      "sublabel": {"type": "string", "default": "", "maxLength": 30, "description": "Optional line under the name, e.g. '0% income tax'"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the country floods with the accent"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "country name|alias|ISO3 (req), label? str<=18, kicker? str<=24, sublabel? str<=30, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "place.city_pin_map",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["place", "country", "map", "highlight", "geopolitics", "move abroad"],
+  "source": {"block": "spain-map, us-map", "license": "Apache-2.0", "notes": "Idea from spain-map/us-map region fills; VBase bakes the country path at build time (Natural Earth 50m via world-atlas) with a radial clip wipe and dot-matrix land."}
+}

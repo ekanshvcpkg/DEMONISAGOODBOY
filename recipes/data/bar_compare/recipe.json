@@ -1,0 +1,43 @@
+{
+  "id": "data.bar_compare",
+  "name": "Bar compare",
+  "description": "2-5 labelled horizontal bars race to their values with counting numbers riding the tips; the winner lights up in the accent on the spoken word. Use to compare options, countries, tools, salaries.",
+  "kind": "live",
+  "category": "data",
+  "purpose": ["stat", "number", "comparison"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.8, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["items"],
+    "properties": {
+      "items": {
+        "type": "array", "minItems": 2, "maxItems": 5,
+        "items": {
+          "type": "object",
+          "required": ["label", "value"],
+          "properties": {
+            "label": {"type": "string", "maxLength": 18},
+            "value": {"type": "number"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "prefix": {"type": "string", "default": "", "maxLength": 3, "description": "₹ $ € before every value"},
+      "suffix": {"type": "string", "default": "", "maxLength": 4, "description": "% K L h after every value"},
+      "title": {"type": "string", "default": "", "maxLength": 30},
+      "highlight": {"type": ["integer", "null"], "default": null, "minimum": 0, "maximum": 4, "description": "index of the winner; null = the biggest"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the winner lights up"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "items [{label<=18, value num}] 2-5 (req), prefix?, suffix?, title?, highlight? index, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "data.progress_stat",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["compare", "bars", "chart", "ranking", "versus"],
+  "source": {"block": "bar-chart-race, data-chart", "license": "Apache-2.0", "notes": "VBase original markup; racing bars with value riding the tip from bar-chart-race, axis restraint from data-chart"}
+}

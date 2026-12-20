@@ -1,0 +1,29 @@
+{
+  "id": "3d.extruded_word_css",
+  "name": "Extruded word (CSS 3D)",
+  "description": "One word, extruded in 3D with stacked CSS layers (accent-tinted depth, lit front face). Letters flip up one by one onto a perspective floor, the word swings slowly so the depth reads, a light sweep crosses the face; optional sub line. Runs anywhere (no GPU).",
+  "kind": "live",
+  "category": "3d",
+  "purpose": ["explanation", "hook", "stat", "product", "mood"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.8, 5.0],
+  "props": {
+    "type": "object",
+    "required": ["word"],
+    "properties": {
+      "word": {"type": "string", "maxLength": 12, "description": "One word (or a number), e.g. 'FOCUS', '10X'"},
+      "sub": {"type": "string", "default": "", "maxLength": 40, "description": "Optional short line under the word"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the last letter lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "word (req, <=12), sub? <=40, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "hook.title_card",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": "mood.dark_room_godrays",
+  "tags": ["3d", "word", "extruded", "title", "emphasis"],
+  "source": {"block": "extruded-logo, code-3d-extrude", "license": "Apache-2.0", "notes": "Letter flip-up timing and the slow settle swing adapted from extruded-logo; depth done as stacked CSS layers (VBase)."}
+}

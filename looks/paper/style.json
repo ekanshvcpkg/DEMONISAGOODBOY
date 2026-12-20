@@ -1,0 +1,125 @@
+{
+  "id": "paper",
+  "status": "placeholder",
+  "grade": {
+    "lut": "looks/paper/paper.cube",
+    "css_filter": "",
+    "contrast": 1.04,
+    "saturation": 0.95,
+    "brightness": 0.99,
+    "temperature": 0.0,
+    "subject_lift": 0.06,
+    "vignette": 0.18,
+    "grain": 0.0
+  },
+  "fonts": {
+    "caption": "Inter Tight 700",
+    "emphasis": "DM Serif Display",
+    "label": "Space Grotesk 500",
+    "title": "DM Serif Display"
+  },
+  "captions": {
+    "words_per_group": [
+      1,
+      3
+    ],
+    "size_px": 78,
+    "emphasis_size_px": 260,
+    "case": "lower",
+    "emphasis_case": "upper",
+    "position": "chest_band",
+    "y_center": 1120,
+    "entrance": "blur_pop",
+    "exit": "blur_out",
+    "shadow": "soft_halo",
+    "color": "#FFFFFF",
+    "emphasis_color": "#FFFFFF",
+    "hide_on": [
+      "FULL_GRAPHIC"
+    ]
+  },
+  "motion": {
+    "vocabulary": [
+      "blur_pop",
+      "slam",
+      "draw_x",
+      "count_roll",
+      "push_in",
+      "rise_in"
+    ],
+    "ease_in": "power3.out",
+    "cut_punch": 1.05,
+    "transition": "cut"
+  },
+  "pacing": {
+    "first_cutaway_s": 4.0,
+    "change_every_s": [
+      1.5,
+      2.5
+    ],
+    "broll_share": [
+      0.35,
+      0.55
+    ],
+    "max_text_cards": 1,
+    "wpm": [
+      200,
+      220
+    ],
+    "emphasis_rate": 1.0
+  },
+  "sfx": {
+    "set": "soft",
+    "max_per_10s": 4,
+    "gain_db": -8
+  },
+  "music": {
+    "moods": [
+      "dark",
+      "driving"
+    ],
+    "bpm": [
+      90,
+      130
+    ],
+    "duck_db": -18
+  },
+  "source": {
+    "kind": "house",
+    "measured_from": null,
+    "pending_input": "refs/house measurement (PENDING-INPUT): numbers are placeholders from the plan"
+  },
+  "name": "Paper",
+  "description": "Neutral warm look for non-tech topics: soft cream ink, muted green accent, serif titles.",
+  "topics": [
+    "lifestyle",
+    "health",
+    "food",
+    "relationships",
+    "education"
+  ],
+  "tones": [
+    "warm",
+    "friendly",
+    "calm"
+  ],
+  "palette": {
+    "bg": "#14120F",
+    "ink": "#F6F0E4",
+    "muted": "#A39A8A",
+    "accent": "#7FB069",
+    "panel": "rgba(28,25,20,.86)",
+    "gradient_map": [
+      "#0B0A08",
+      "#2B261E",
+      "#7FB069",
+      "#F6F0E4"
+    ]
+  },
+  "chapter_map": "chapter.split_flap_list",
+  "scene_loops": [
+    "mood.window_light_sweep",
+    "mood.dust_particles",
+    "energy.flowing_gradient"
+  ]
+}

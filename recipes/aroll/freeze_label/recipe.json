@@ -1,0 +1,67 @@
+{
+  "id": "aroll.freeze_label",
+  "name": "Freeze + label",
+  "description": "The picture freezes on a word with a white flash edge and a label card naming what was just said.",
+  "kind": "aroll",
+  "category": "aroll",
+  "purpose": [
+    "proof",
+    "personal_story",
+    "explanation",
+    "hook"
+  ],
+  "layouts": [
+    "AROLL_FULL",
+    "AROLL_PUNCHIN"
+  ],
+  "duration": [
+    1.0,
+    3.5
+  ],
+  "props": {
+    "type": "object",
+    "required": [
+      "label"
+    ],
+    "properties": {
+      "label": {
+        "type": "string",
+        "maxLength": 26
+      },
+      "sublabel": {
+        "type": "string",
+        "maxLength": 40,
+        "default": ""
+      },
+      "at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "label (req, <=26), sublabel?, at? word",
+  "key_moment_prop": "at",
+  "fallback": "aroll.punch_in",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": [
+    "freeze",
+    "label",
+    "callout",
+    "pause"
+  ],
+  "source": {
+    "block": "freeze-frame-dressing",
+    "license": "Apache-2.0",
+    "notes": "VBase original markup; the still is cut by the compositor"
+  },
+  "treatment": {
+    "type": "freeze"
+  }
+}

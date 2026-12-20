@@ -1,0 +1,56 @@
+{
+  "id": "aroll.push_in_slow",
+  "name": "Slow push-in",
+  "description": "Jitter-free slow push toward the face over the whole beat (camera move over the A-roll).",
+  "kind": "aroll",
+  "category": "aroll",
+  "purpose": [
+    "hook",
+    "personal_story",
+    "mood",
+    "emotion",
+    "explanation"
+  ],
+  "layouts": [
+    "AROLL_FULL",
+    "AROLL_TEXT_BEHIND",
+    "AROLL_PUNCHIN"
+  ],
+  "duration": [
+    1.0,
+    8.0
+  ],
+  "props": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "number",
+        "minimum": 1.02,
+        "maximum": 1.15,
+        "default": 1.07
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "to?",
+  "key_moment_prop": null,
+  "fallback": "aroll.punch_in",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": [
+    "push",
+    "dolly",
+    "calm",
+    "story"
+  ],
+  "source": {
+    "block": "cinematic-zoom; cartoon-ad motion_still method (ideas)",
+    "license": "Apache-2.0",
+    "notes": "VBase original"
+  },
+  "treatment": {
+    "type": "push"
+  }
+}

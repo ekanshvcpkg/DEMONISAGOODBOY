@@ -1,0 +1,47 @@
+{
+  "id": "diag.vs_compare",
+  "name": "VS compare",
+  "description": "A vs B as two stacked glass panels (built for 9:16, never a half-and-half split) with a VS badge slamming in at the seam; on the spoken word the winner lights up in the accent with a WINNER chip and the loser steps back.",
+  "kind": "live",
+  "category": "diag",
+  "purpose": ["explanation", "concept", "comparison"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.6, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["a", "b"],
+    "properties": {
+      "a": {
+        "type": "object", "required": ["title"],
+        "properties": {
+          "title": {"type": "string", "maxLength": 18},
+          "points": {"type": "array", "default": [], "maxItems": 3, "items": {"type": "string", "maxLength": 26}},
+          "stat": {"type": "string", "default": "", "maxLength": 8, "description": "optional number shown on the right: '$40K', '2x'"}
+        },
+        "additionalProperties": false
+      },
+      "b": {
+        "type": "object", "required": ["title"],
+        "properties": {
+          "title": {"type": "string", "maxLength": 18},
+          "points": {"type": "array", "default": [], "maxItems": 3, "items": {"type": "string", "maxLength": 26}},
+          "stat": {"type": "string", "default": "", "maxLength": 8}
+        },
+        "additionalProperties": false
+      },
+      "winner": {"type": ["string", "null"], "enum": ["a", "b", null], "default": "b", "description": "side that wins; null = no winner"},
+      "winner_tag": {"type": "string", "default": "WINNER", "maxLength": 10},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the winner lights up"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "a {title<=18, points?[<=3 str<=26], stat?}, b {...} (req), winner? a|b|null (default b), winner_tag?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "data.bar_compare",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["versus", "compare", "choice", "a-vs-b", "winner"],
+  "source": {"block": "mk-callout-highlight, transitions-push (ideas)", "license": "Apache-2.0", "notes": "VBase original markup; Lucide (ISC) check/x/trophy icons inlined at build time"}
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  VBase scene loop: energy.sine_waves
+  group=energy  rendered length = duration + 1 s = 9 s (the extra second is the seam crossfade)
+  Look adapted from the HyperFrames catalog block `sine-wave` (Apache-2.0; WebGPU there): rewritten as canvas 2D, a silk ribbon of 34 thin sine lines (integer-harmonic phases, exactly periodic) with layered glow; dark top and bottom thirds.
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style><style>/* value gain so highlights reach the gradient map's accent/near-white stops */ #root{filter:brightness(2.6)}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+<canvas id="cv" width="1080" height="1920"></canvas>
+
+</div>
+<script>
+(function(){
+  const P=8, W=1080, H=1920;
+  const cv=document.getElementById("cv"); const ctx=cv.getContext("2d",{alpha:false});
+
+  // seeded PRNG (mulberry32) + helpers
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const TAU=Math.PI*2;
+  function hash(n){ let x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+  function smooth(e0,e1,x){ x=Math.min(1,Math.max(0,(x-e0)/(e1-e0))); return x*x*(3-2*x); }
+  function mod(a,b){ return ((a%b)+b)%b; }
+
+  const N = 34;
+  function draw(t){
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#020202"; ctx.fillRect(0,0,W,H);
+    const a = TAU*t/P;
+    const cy = H*0.53;
+    ctx.globalCompositeOperation = "lighter";
+    for (let pass=0; pass<2; pass++){
+      for (let i=0;i<N;i++){
+        const f = i/(N-1);
+        const off = (f-0.5);
+        ctx.beginPath();
+        for (let x=-20; x<=W+20; x+=8){
+          const u = x/W;
+          const env = Math.sin(Math.PI*Math.min(1,Math.max(0,u*1.05-0.025)));
+          const y = cy
+            + 190*Math.sin(u*TAU*0.9 + a + off*1.6)*env
+            + 70*Math.sin(u*TAU*2.1 - 2*a + off*3.1)
+            + 34*Math.sin(u*TAU*3.7 + 3*a + i*0.21)
+            + off*170*(0.6+0.4*Math.sin(u*TAU*1.3 - a));
+          if (x===-20) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        const bright = 0.35 + 0.65*Math.pow(1-Math.abs(off)*2, 1.5);
+        if (pass===0){ ctx.lineWidth = 10; ctx.strokeStyle = `rgba(255,255,255,${0.018*bright})`; }
+        else { ctx.lineWidth = 1.6; ctx.strokeStyle = `rgba(255,255,255,${0.30*bright})`; }
+        ctx.stroke();
+      }
+    }
+    ctx.globalCompositeOperation = "source-over";
+    const g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"rgba(0,0,0,.9)"); g.addColorStop(0.3,"rgba(0,0,0,0)"); g.addColorStop(0.75,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.85)");
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    const s = ctx.createLinearGradient(0,0,W,0);
+    s.addColorStop(0,"rgba(0,0,0,.6)"); s.addColorStop(0.2,"rgba(0,0,0,0)"); s.addColorStop(0.8,"rgba(0,0,0,0)"); s.addColorStop(1,"rgba(0,0,0,.6)");
+    ctx.fillStyle = s; ctx.fillRect(0,0,W,H);
+  }
+
+  // body defines draw(t)
+  window.__vbRender=draw;
+  window.addEventListener("hf-seek",e=>draw(e.detail.time));
+  draw(0);
+  const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:9,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;
+})();
+</script>
+</body></html>

@@ -1,0 +1,125 @@
+{
+  "id": "atlas",
+  "status": "placeholder",
+  "grade": {
+    "lut": "looks/atlas/atlas.cube",
+    "css_filter": "",
+    "contrast": 1.04,
+    "saturation": 0.95,
+    "brightness": 0.99,
+    "temperature": 0.0,
+    "subject_lift": 0.06,
+    "vignette": 0.18,
+    "grain": 0.0
+  },
+  "fonts": {
+    "caption": "Inter Tight 800",
+    "emphasis": "Anton",
+    "label": "JetBrains Mono 500",
+    "title": "Anton"
+  },
+  "captions": {
+    "words_per_group": [
+      1,
+      3
+    ],
+    "size_px": 78,
+    "emphasis_size_px": 260,
+    "case": "lower",
+    "emphasis_case": "upper",
+    "position": "chest_band",
+    "y_center": 1120,
+    "entrance": "blur_pop",
+    "exit": "blur_out",
+    "shadow": "soft_halo",
+    "color": "#FFFFFF",
+    "emphasis_color": "#FFFFFF",
+    "hide_on": [
+      "FULL_GRAPHIC"
+    ]
+  },
+  "motion": {
+    "vocabulary": [
+      "blur_pop",
+      "slam",
+      "draw_x",
+      "count_roll",
+      "push_in",
+      "rise_in"
+    ],
+    "ease_in": "power3.out",
+    "cut_punch": 1.05,
+    "transition": "cut"
+  },
+  "pacing": {
+    "first_cutaway_s": 4.0,
+    "change_every_s": [
+      1.5,
+      2.5
+    ],
+    "broll_share": [
+      0.35,
+      0.55
+    ],
+    "max_text_cards": 1,
+    "wpm": [
+      200,
+      220
+    ],
+    "emphasis_rate": 1.0
+  },
+  "sfx": {
+    "set": "soft",
+    "max_per_10s": 4,
+    "gain_db": -8
+  },
+  "music": {
+    "moods": [
+      "dark",
+      "driving"
+    ],
+    "bpm": [
+      90,
+      130
+    ],
+    "duck_db": -18
+  },
+  "source": {
+    "kind": "house",
+    "measured_from": null,
+    "pending_input": "refs/house measurement (PENDING-INPUT): numbers are placeholders from the plan"
+  },
+  "name": "Atlas",
+  "description": "Dark map world with amber city pins; for places, travel, migration and global stories.",
+  "topics": [
+    "travel",
+    "countries",
+    "migration",
+    "geopolitics",
+    "jobs abroad"
+  ],
+  "tones": [
+    "documentary",
+    "serious",
+    "epic"
+  ],
+  "palette": {
+    "bg": "#080A0B",
+    "ink": "#F2EFE6",
+    "muted": "#8C8A80",
+    "accent": "#F2A93B",
+    "panel": "rgba(14,14,12,.86)",
+    "gradient_map": [
+      "#040505",
+      "#1C1A14",
+      "#F2A93B",
+      "#F2EFE6"
+    ]
+  },
+  "chapter_map": "chapter.dark_map_pins",
+  "scene_loops": [
+    "place.night_city_grid",
+    "place.globe_spin",
+    "place.highway_lights"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "3d.card_carousel_css",
+  "name": "Card carousel (CSS 3D)",
+  "description": "3-6 glass cards on a 3D ring (CSS preserve-3d) that spins in and lands the active card at the front on the key word: accent edge + glow on the active card, the others dimmed in depth. Each card: number, icon, title, one line. Optional heading. Runs anywhere (no GPU).",
+  "kind": "live",
+  "category": "3d",
+  "purpose": [
+    "list_item",
+    "explanation",
+    "product",
+    "chapter"
+  ],
+  "layouts": [
+    "FULL_GRAPHIC"
+  ],
+  "duration": [
+    2.0,
+    6.0
+  ],
+  "props": {
+    "type": "object",
+    "required": [
+      "cards"
+    ],
+    "properties": {
+      "cards": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 18
+            },
+            "text": {
+              "type": "string",
+              "default": "",
+              "maxLength": 44
+            },
+            "icon": {
+              "type": "string",
+              "default": "",
+              "maxLength": 40
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "active": {
+        "type": "integer",
+        "minimum": -1,
+        "maximum": 5,
+        "default": -1,
+        "description": "0-based card that lands at the front; -1 = the middle card"
+      },
+      "heading": {
+        "type": "string",
+        "default": "",
+        "maxLength": 28,
+        "description": "Optional heading above the ring"
+      },
+      "land_at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "word id where the active card lands at the front"
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "cards [{title<=18, text?<=44, icon?}] x3-6 (req), active? idx, heading? <=28, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ovl.top_panel_card",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": "energy.flowing_gradient",
+  "tags": [
+    "3d",
+    "carousel",
+    "cards",
+    "list",
+    "options"
+  ],
+  "source": {
+    "block": "cuboid-carousel, carousel-orbit-1..5, carousel-circle-1",
+    "license": "Apache-2.0",
+    "notes": "Ring spin-to-hero timing (decelerate into a hero hold) studied from cuboid-carousel / carousel-orbit; built as a CSS preserve-3d ring (VBase)."
+  }
+}

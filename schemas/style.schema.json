@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A look (§8.1)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "grade",
+    "palette",
+    "fonts",
+    "captions",
+    "motion",
+    "pacing"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "placeholder",
+        "measured",
+        "final",
+        "customer"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "grade": {
+      "type": "object",
+      "properties": {
+        "lut": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "css_filter": {
+          "type": "string"
+        },
+        "contrast": {
+          "type": "number"
+        },
+        "saturation": {
+          "type": "number"
+        },
+        "brightness": {
+          "type": "number"
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "subject_lift": {
+          "type": "number"
+        },
+        "vignette": {
+          "type": "number"
+        },
+        "grain": {
+          "type": "number"
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": [
+        "bg",
+        "ink",
+        "accent",
+        "gradient_map"
+      ],
+      "properties": {
+        "bg": {
+          "type": "string"
+        },
+        "ink": {
+          "type": "string"
+        },
+        "muted": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "panel": {
+          "type": "string"
+        },
+        "gradient_map": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "emphasis": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "properties": {
+        "words_per_group": {
+          "type": "array"
+        },
+        "size_px": {
+          "type": "number"
+        },
+        "emphasis_size_px": {
+          "type": "number"
+        },
+        "case": {
+          "enum": [
+            "lower",
+            "upper",
+            "sentence",
+            "as_spoken"
+          ]
+        },
+        "emphasis_case": {
+          "enum": [
+            "lower",
+            "upper",
+            "as_spoken"
+          ]
+        },
+        "position": {
+          "type": "string"
+        },
+        "y_center": {
+          "type": "number"
+        },
+        "entrance": {
+          "type": "string"
+        },
+        "exit": {
+          "type": "string"
+        },
+        "shadow": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "emphasis_color": {
+          "type": "string"
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "vocabulary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ease_in": {
+          "type": "string"
+        },
+        "cut_punch": {
+          "type": "number"
+        },
+        "transition": {
+          "type": "string"
+        }
+      }
+    },
+    "pacing": {
+      "type": "object",
+      "properties": {
+        "first_cutaway_s": {
+          "type": "number"
+        },
+        "change_every_s": {
+          "type": "array"
+        },
+        "broll_share": {
+          "type": "array"
+        },
+        "max_text_cards": {
+          "type": "integer"
+        },
+        "wpm": {
+          "type": "array"
+        },
+        "emphasis_rate": {
+          "type": "number"
+        }
+      }
+    },
+    "chapter_map": {
+      "type": "string"
+    },
+    "scene_loops": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sfx": {
+      "type": "object"
+    },
+    "music": {
+      "type": "object"
+    },
+    "source": {
+      "type": "object"
+    }
+  }
+}

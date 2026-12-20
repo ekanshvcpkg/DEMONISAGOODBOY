@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+  VBase scene loop: energy.plasma_glow
+  group=energy  rendered length = duration + 1 s = 9 s (the extra second is the seam crossfade)
+  Made from the HyperFrames catalog block `plasma` (Apache-2.0; Shaders library shaders@4.0.0, MIT, bundle in assets/), greyscale props, CSS falloff keeps the top third dark. WebGPU. The 1 s seam crossfade closes the loop.
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style><style>/* value gain so highlights reach the gradient map's accent/near-white stops */ #root{filter:brightness(1.25)}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="9" data-width="1080" data-height="1920" data-requires-webgpu>
+<canvas data-shader="Plasma" width="1080" height="1920" style="opacity:.9" data-shader-props='{"density": 1.1, "speed": 0.6, "intensity": 2.4, "warp": 0.5, "contrast": 0.8, "balance": 50, "colorA": "#ffffff", "colorB": "#000000"}'></canvas>
+
+
+<div style="position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to bottom, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 22%, rgba(0,0,0,0) 45%, rgba(0,0,0,0) 80%, rgba(0,0,0,.5) 100%),
+  radial-gradient(90% 60% at 50% 60%, rgba(0,0,0,0) 40%, rgba(0,0,0,.6) 100%);"></div>
+
+</div>
+<!-- Shaders library bundle (shaders@4.0.0, MIT) + HyperFrames seek driver, copied from the catalog block lib/ -->
+<script src="assets/shaders.iife.js"></script>
+
+<script>const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:9,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;</script>
+</body></html>

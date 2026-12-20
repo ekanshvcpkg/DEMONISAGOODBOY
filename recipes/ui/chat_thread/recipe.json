@@ -1,0 +1,43 @@
+{
+  "id": "ui.chat_thread",
+  "name": "Chat thread",
+  "description": "A generic messaging thread on a floating glass card: 2-6 bubbles (me/them) arrive in sequence, a typing indicator precedes the key message, which lands in the accent colour. For quoting a conversation, proof of a DM, a client message.",
+  "kind": "live",
+  "category": "ui",
+  "purpose": ["proof", "quote", "story", "explanation"],
+  "layouts": ["FULL_BROLL", "AROLL_TOP_CARD"],
+  "duration": [2.0, 6.0],
+  "props": {
+    "type": "object",
+    "required": ["messages"],
+    "properties": {
+      "messages": {
+        "type": "array", "minItems": 2, "maxItems": 6,
+        "items": {
+          "type": "object", "required": ["from", "text"],
+          "properties": {
+            "from": {"enum": ["me", "them"]},
+            "text": {"type": "string", "minLength": 1, "maxLength": 90}
+          },
+          "additionalProperties": false
+        },
+        "description": "Messages in order; keep each short (under ~60 chars reads best)"
+      },
+      "name": {"type": "string", "default": "Alex", "maxLength": 22, "description": "Contact name in the header"},
+      "status": {"type": "string", "default": "online", "maxLength": 20},
+      "time": {"type": "string", "default": "Today 9:41", "maxLength": 16},
+      "key_index": {"type": ["integer", "null"], "default": null, "minimum": 0, "maximum": 5, "description": "Message that lands in the accent colour (default: last)"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the key message lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "messages[{from:me|them,text<=90}] 2-6 (req), name?, status?, time?, key_index?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ui.social_post",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["chat", "message", "dm", "text", "conversation", "client"],
+  "source": {"block": "thread-message-stack, message-thread-reveal (motion only)", "license": "Apache-2.0", "notes": "Restack-by-offset idea adapted from thread-message-stack; VBase original generic chat chrome (no brand UI). Layout is computed at build time so scroll offsets are deterministic."}
+}

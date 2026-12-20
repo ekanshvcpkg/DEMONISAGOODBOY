@@ -1,0 +1,5 @@
+[
+  {"items": ["Dubai", "Toronto", "Berlin", "Singapore", "Sydney"], "active": 2, "title": "Cities hiring now"},
+  {"items": ["Learn SQL fast", "Build projects", "Write publicly", "Get referrals", "Negotiate pay", "Switch teams", "Invest raises"], "active": 7, "title": "Seven rules for your career"},
+  {"items": ["Save", "Invest"], "active": 1}
+]

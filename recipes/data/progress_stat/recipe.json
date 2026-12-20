@@ -1,0 +1,33 @@
+{
+  "id": "data.progress_stat",
+  "name": "Progress stat",
+  "description": "A big value counts up while a thick glowing track fills to value/max ('73% of jobs', '7 / 10 people'). The bar lands full on the spoken word.",
+  "kind": "live",
+  "category": "data",
+  "purpose": ["stat", "number", "progress"],
+  "layouts": ["FULL_GRAPHIC", "AROLL_TOP_CARD"],
+  "duration": [1.4, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["value"],
+    "properties": {
+      "value": {"type": "number", "description": "Current amount, e.g. 73 or 7"},
+      "max": {"type": "number", "default": 100, "exclusiveMinimum": 0, "description": "Track full at this; 100 shows a percent"},
+      "prefix": {"type": "string", "default": "", "maxLength": 3},
+      "suffix": {"type": "string", "default": "", "maxLength": 4, "description": "Overrides the auto '%' (max 100) e.g. 'K', 'h'"},
+      "label": {"type": "string", "default": "", "maxLength": 36, "description": "What the number is: 'of people quit in year one'"},
+      "kicker": {"type": "string", "default": "", "maxLength": 24, "description": "Small mono caps line on top"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the bar lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "value (num, req), max? (100=percent), prefix?, suffix?, label?, kicker?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "data.percent_ring",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["progress", "percent", "ratio", "bar", "stat"],
+  "source": {"block": "mk-progress-stat", "license": "Apache-2.0", "notes": "Adapted the count-up + same-ease track fill from mk-progress-stat; VBase markup, thick segmented glowing track and layout"}
+}

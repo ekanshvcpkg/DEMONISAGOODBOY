@@ -1,0 +1,95 @@
+{
+  "id": "3d.orbiting_cards",
+  "name": "Orbiting cards (three.js)",
+  "description": "A glossy 3D orb hub with the central word, an accent orbit ring, and 3-6 glass slab cards that fly out and orbit it in real 3D (passing in front of and behind the orb, lit by a key light and accent rim). Needs WebGL; low-tier machines use 3d.orbiting_cards_css.",
+  "kind": "live",
+  "category": "3d",
+  "purpose": [
+    "explanation",
+    "product",
+    "list_item",
+    "concept"
+  ],
+  "layouts": [
+    "FULL_GRAPHIC"
+  ],
+  "duration": [
+    2.0,
+    6.0
+  ],
+  "props": {
+    "type": "object",
+    "required": [
+      "center",
+      "cards"
+    ],
+    "properties": {
+      "center": {
+        "type": "string",
+        "maxLength": 12,
+        "description": "Hub word, e.g. 'AI', 'MONEY'"
+      },
+      "center_icon": {
+        "type": "string",
+        "default": "",
+        "maxLength": 40,
+        "description": "Optional Lucide icon above the hub word"
+      },
+      "cards": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 18
+            },
+            "icon": {
+              "type": "string",
+              "default": "",
+              "maxLength": 40
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "land_at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "word id where the last card reaches its orbit"
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "center (req, <=12), center_icon?, cards [{title<=18, icon?}] x3-6 (req), land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "3d.orbiting_cards_css",
+  "gpu": "webgl",
+  "css3d_fallback": "3d.orbiting_cards_css",
+  "text_card": false,
+  "loop_bg": "tech.node_network_drift",
+  "tags": [
+    "3d",
+    "orbit",
+    "hub",
+    "ecosystem",
+    "connect"
+  ],
+  "source": {
+    "block": "orbit-card",
+    "license": "Apache-2.0 (block), MIT (three.js)",
+    "notes": "Orbit + fly-out idea from the orbit-card block (Blender-approved motion); VBase three.js scene sharing the CSS version's layout and timing."
+  },
+  "runtime_files": [
+    "node_modules/three/build/three.module.js",
+    "node_modules/three/build/three.core.js"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ui.newspaper_clip",
+  "name": "Newspaper clipping",
+  "description": "A torn newspaper clipping (generic masthead, date, big headline, optional deck, column text with drop cap and halftone photo) drops onto the stage at a slight angle; one headline phrase gets a hand-drawn accent underline. For news, 'this made headlines', proof of a real event.",
+  "kind": "live",
+  "category": "ui",
+  "purpose": ["news", "proof", "quote"],
+  "layouts": ["FULL_BROLL", "AROLL_TOP_CARD"],
+  "duration": [1.8, 5.0],
+  "props": {
+    "type": "object",
+    "required": ["headline"],
+    "properties": {
+      "headline": {"type": "string", "minLength": 1, "maxLength": 80},
+      "highlight": {"type": "string", "default": "", "maxLength": 30, "description": "exact consecutive words of the headline to underline in the accent colour"},
+      "date": {"type": "string", "default": "", "maxLength": 26, "description": "e.g. 'Tuesday, March 4, 2026'"},
+      "section": {"type": "string", "default": "", "maxLength": 14, "description": "e.g. 'Business'"},
+      "deck": {"type": "string", "default": "", "maxLength": 90, "description": "sub-headline"},
+      "body": {"type": "string", "default": "", "maxLength": 160, "description": "first lines of the column text"},
+      "masthead": {"type": "string", "default": "The Daily Ledger", "maxLength": 22, "description": "generic paper name (never a real newspaper)"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the underline draws"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "headline<=80 (req), highlight? words of headline, date?, section?, deck?<=90, body?<=160, masthead?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ui.doc_page",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["news", "newspaper", "headline", "press", "clipping", "report"],
+  "source": {"block": "news-ticker (ideas only)", "license": "Apache-2.0", "notes": "VBase original: seeded torn-edge clip-path, feTurbulence paper fibre, CSS halftone photo, per-word hand-drawn underline."}
+}

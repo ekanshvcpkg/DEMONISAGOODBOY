@@ -1,0 +1,53 @@
+{
+  "id": "aroll.whip_to_broll",
+  "name": "Whip to B-roll",
+  "description": "The last 0.3 s of the A-roll beat whips sideways with motion-blur streaks into the next cutaway.",
+  "kind": "aroll",
+  "category": "aroll",
+  "purpose": [
+    "personal_story",
+    "explanation",
+    "mood"
+  ],
+  "layouts": [
+    "AROLL_FULL",
+    "AROLL_PUNCHIN"
+  ],
+  "duration": [
+    0.8,
+    6.0
+  ],
+  "props": {
+    "type": "object",
+    "properties": {
+      "direction": {
+        "enum": [
+          "left",
+          "right"
+        ],
+        "default": "left"
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "direction?",
+  "key_moment_prop": null,
+  "fallback": "aroll.punch_in",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": [
+    "whip",
+    "transition",
+    "energy"
+  ],
+  "source": {
+    "block": "whip-pan",
+    "license": "Apache-2.0",
+    "notes": "streak overlay adapted in spirit; transform by the compositor"
+  },
+  "treatment": {
+    "type": "whip"
+  }
+}

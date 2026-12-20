@@ -1,0 +1,32 @@
+{
+  "id": "ui.doc_page",
+  "name": "Document page",
+  "description": "A document in a dark editor window (title, meta line, 1-3 paragraphs) floating in space; one key sentence gets a word-by-word accent marker sweep while the rest dims. For quoting a doc, a policy, notes, a study, a contract clause.",
+  "kind": "live",
+  "category": "ui",
+  "purpose": ["quote", "proof", "explanation", "news"],
+  "layouts": ["FULL_BROLL", "AROLL_TOP_CARD"],
+  "duration": [2.0, 6.0],
+  "props": {
+    "type": "object",
+    "required": ["title", "paragraphs"],
+    "properties": {
+      "title": {"type": "string", "minLength": 1, "maxLength": 60},
+      "paragraphs": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "string", "minLength": 1, "maxLength": 160}},
+      "highlight": {"type": "string", "default": "", "maxLength": 120, "description": "exact sentence/phrase from a paragraph to mark"},
+      "meta": {"type": "string", "default": "", "maxLength": 30, "description": "author · date line"},
+      "doc_name": {"type": "string", "default": "notes.md", "maxLength": 24, "description": "file name in the window bar"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the marker sweep starts"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "title<=60 (req), paragraphs[1-3 str<=160] (req), highlight? exact phrase, meta?, doc_name?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ui.newspaper_clip",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["document", "notes", "quote", "policy", "study", "highlight"],
+  "source": {"block": "notes-reveal (ideas only)", "license": "Apache-2.0", "notes": "VBase original editor chrome; marker sweep per word with box-decoration clone; focus dim of surrounding text."}
+}

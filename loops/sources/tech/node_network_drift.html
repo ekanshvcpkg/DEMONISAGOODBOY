@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  VBase scene loop: tech.node_network_drift
+  group=tech  rendered length = duration + 1 s = 9 s (the extra second is the seam crossfade)
+  Concept from the plan's `constellation-hub` (no such catalog block exists; self-made, canvas 2D): seeded 3D-ish node graph drifting on integer-frequency orbits, distance-faded links (no popping) and data pulses travelling along links; exactly periodic.
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style><style>/* value gain so highlights reach the gradient map's accent/near-white stops */ #root{filter:brightness(1.8)}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+<canvas id="cv" width="1080" height="1920"></canvas>
+
+</div>
+<script>
+(function(){
+  const P=8, W=1080, H=1920;
+  const cv=document.getElementById("cv"); const ctx=cv.getContext("2d",{alpha:false});
+
+  // seeded PRNG (mulberry32) + helpers
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const TAU=Math.PI*2;
+  function hash(n){ let x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+  function smooth(e0,e1,x){ x=Math.min(1,Math.max(0,(x-e0)/(e1-e0))); return x*x*(3-2*x); }
+  function mod(a,b){ return ((a%b)+b)%b; }
+
+  const rnd = mulberry32(21);
+  const N = 110, nodes = [];
+  for (let i=0;i<N;i++) nodes.push({x:rnd()*W*1.1-W*0.05, y:H*0.22 + rnd()*H*0.78, z:rnd(), ax:20+rnd()*40, ay:20+rnd()*40, ph:rnd()*TAU, kx:1+Math.floor(rnd()*2), ky:1+Math.floor(rnd()*2)});
+  const links = [];
+  for (let i=0;i<N;i++) for (let j=i+1;j<N;j++){ const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y; if (dx*dx+dy*dy < 230*230) links.push([i,j, rnd(), rnd()<0.22]); }
+  function pos(n, a){ return [n.x + n.ax*Math.sin(a*n.kx+n.ph), n.y + n.ay*Math.cos(a*n.ky+n.ph*1.3)]; }
+  function draw(t){
+    ctx.fillStyle = "#020202"; ctx.fillRect(0,0,W,H);
+    const a = TAU*t/P;
+    const P2 = nodes.map(n=>pos(n,a));
+    ctx.lineCap = "round";
+    for (const [i,j,h,pulse] of links){
+      const [x1,y1] = P2[i], [x2,y2] = P2[j];
+      const d = Math.hypot(x2-x1,y2-y1);
+      const al = Math.pow(smooth(250, 90, d),1.5)*0.30*(0.5+0.5*(nodes[i].z+nodes[j].z)/2);
+      if (al < 0.005) continue;
+      ctx.strokeStyle = `rgba(255,255,255,${al})`; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      if (pulse){
+        const u = mod(t/P*(h<0.5?1:2) + h*7, 1);
+        const px = x1+(x2-x1)*u, py = y1+(y2-y1)*u;
+        const g = ctx.createRadialGradient(px,py,0,px,py,14);
+        g.addColorStop(0,`rgba(255,255,255,${Math.min(1,al*3.2)})`); g.addColorStop(1,"rgba(255,255,255,0)");
+        ctx.fillStyle = g; ctx.fillRect(px-14,py-14,28,28);
+      }
+    }
+    for (let i=0;i<N;i++){
+      const n = nodes[i], [x,y] = P2[i];
+      const r = 1.6 + 4.2*n.z;
+      const b = 0.35 + 0.65*n.z;
+      const g = ctx.createRadialGradient(x,y,0,x,y,r*4);
+      g.addColorStop(0,`rgba(255,255,255,${0.35*b})`); g.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.fillStyle = g; ctx.fillRect(x-r*4,y-r*4,r*8,r*8);
+      ctx.fillStyle = `rgba(255,255,255,${0.55+0.45*b})`; ctx.beginPath(); ctx.arc(x,y,r*0.7,0,TAU); ctx.fill();
+    }
+    const v = ctx.createLinearGradient(0,0,0,H);
+    v.addColorStop(0,"rgba(2,2,2,1)"); v.addColorStop(0.2,"rgba(2,2,2,.6)"); v.addColorStop(0.42,"rgba(2,2,2,0)"); v.addColorStop(1,"rgba(2,2,2,.25)");
+    ctx.fillStyle = v; ctx.fillRect(0,0,W,H);
+  }
+
+  // body defines draw(t)
+  window.__vbRender=draw;
+  window.addEventListener("hf-seek",e=>draw(e.detail.time));
+  draw(0);
+  const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:9,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;
+})();
+</script>
+</body></html>

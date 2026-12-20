@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  VBase scene loop: place.skyline_parallax
+  group=place  rendered length = duration + 1 s = 9 s (the extra second is the seam crossfade)
+  Self-made (VBase) canvas 2D: four procedural skyline layers (atmospheric falloff, lit windows) on a slow crane-like parallax sway, a soft moon glow and blinking beacons; sway and blinks use integer harmonics, exactly periodic. Top 40% is open sky for text.
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style><style>/* value gain so highlights reach the gradient map's accent/near-white stops */ #root{filter:brightness(2.2)}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+<canvas id="cv" width="1080" height="1920"></canvas>
+
+</div>
+<script>
+(function(){
+  const P=8, W=1080, H=1920;
+  const cv=document.getElementById("cv"); const ctx=cv.getContext("2d",{alpha:false});
+
+  // seeded PRNG (mulberry32) + helpers
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const TAU=Math.PI*2;
+  function hash(n){ let x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+  function smooth(e0,e1,x){ x=Math.min(1,Math.max(0,(x-e0)/(e1-e0))); return x*x*(3-2*x); }
+  function mod(a,b){ return ((a%b)+b)%b; }
+
+  function layer(seed, base, hMin, hMax, wMin, wMax, tone, winA){
+    const r = mulberry32(seed); const b = []; let x = -260;
+    while (x < W+260){ const w = wMin + r()*(wMax-wMin); const h = hMin + Math.pow(r(),1.5)*(hMax-hMin); const roof = r(); const wins=[];
+      const cols = Math.max(1,Math.floor(w/14)), rows = Math.floor(h/18);
+      for (let i=0;i<cols;i++) for (let j=0;j<rows;j++) if (r()<0.16) wins.push([x+6+i*14, base-h+10+j*18, r()]);
+      b.push({x, w, h, roof, wins, beacon: h>hMax*0.75 && r()<0.6, ph:r()*TAU}); x += w + (r()<0.3 ? r()*30 : 0); }
+    return {b, base, tone, winA};
+  }
+  const Ls = [ layer(1, H*0.70, 120, 520, 60, 140, 26, 0.10), layer(2, H*0.78, 140, 560, 70, 170, 16, 0.22), layer(3, H*0.88, 120, 600, 90, 200, 9, 0.40), layer(4, H*1.0, 160, 420, 140, 260, 4, 0.55) ];
+  const amp = [8, 22, 48, 90];
+  function draw(t){
+    const a = TAU*t/P;
+    const sky = ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,"#020202"); sky.addColorStop(0.55,"#0b0b0b"); sky.addColorStop(0.72,"#1c1c1c"); sky.addColorStop(1,"#0a0a0a");
+    ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+    const mx = W*0.72 + 6*Math.sin(a), my = H*0.30;
+    const mg = ctx.createRadialGradient(mx,my,0,mx,my,380);
+    mg.addColorStop(0,"rgba(255,255,255,.55)"); mg.addColorStop(0.08,"rgba(255,255,255,.35)"); mg.addColorStop(0.1,"rgba(255,255,255,.10)"); mg.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle = mg; ctx.fillRect(0,0,W,H);
+    Ls.forEach((L, li) => {
+      const dx = amp[li]*Math.sin(a), dy = amp[li]*0.12*Math.sin(2*a);
+      const c = L.tone; ctx.fillStyle = `rgb(${c},${c},${c})`;
+      for (const b of L.b){
+        const x = b.x + dx, top = L.base - b.h + dy;
+        ctx.fillRect(x, top, b.w, H - top);
+        if (b.roof < 0.25){ ctx.fillRect(x + b.w*0.45, top-40, 4, 40); }
+        if (b.beacon){ const on = 0.5+0.5*Math.sin(a*2 + b.ph); ctx.fillStyle = `rgba(255,255,255,${0.15+0.6*on*on})`; ctx.beginPath(); ctx.arc(x + b.w*0.45+2, top-42, 3, 0, TAU); ctx.fill(); ctx.fillStyle = `rgb(${c},${c},${c})`; }
+      }
+      for (const b of L.b) for (const [wx,wy,h] of b.wins){
+        const tw = h < 0.08 ? (0.5+0.5*Math.sin(a*3 + h*80)) : 1;
+        ctx.fillStyle = `rgba(255,255,255,${L.winA*(0.4+0.6*h)*tw})`;
+        ctx.fillRect(wx+dx, wy+dy, 6, 9);
+      }
+      // haze between layers
+      const hz = ctx.createLinearGradient(0, L.base-300, 0, L.base);
+      hz.addColorStop(0,"rgba(30,30,30,0)"); hz.addColorStop(1,`rgba(30,30,30,${0.18 - li*0.04})`);
+      ctx.fillStyle = hz; ctx.fillRect(0, L.base-300, W, 300);
+    });
+  }
+
+  // body defines draw(t)
+  window.__vbRender=draw;
+  window.addEventListener("hf-seek",e=>draw(e.detail.time));
+  draw(0);
+  const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:9,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;
+})();
+</script>
+</body></html>

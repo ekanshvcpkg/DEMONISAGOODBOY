@@ -1,0 +1,5 @@
+[
+  {"values": [12, 18, 15, 26, 31, 29, 44, 58], "suffix": "K", "title": "Newsletter subscribers", "kicker": "Two years of posting", "start_label": "2024", "end_label": "NOW"},
+  {"values": [9.8, 9.1, 9.4, 8.2, 7.6, 7.9, 6.1, 5.4, 5.8, 4.2, 3.6, 2.9], "prefix": "$", "suffix": "B", "title": "Market value, the long decline", "kicker": "Twelve quarters of pain", "start_label": "Q1 2023", "end_label": "Q4 2025", "callout": "$2.9B"},
+  {"values": [3, 7]}
+]

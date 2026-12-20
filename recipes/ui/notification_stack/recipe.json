@@ -1,0 +1,45 @@
+{
+  "id": "ui.notification_stack",
+  "name": "Notification stack",
+  "description": "Lock-screen style phone notifications (2-5) cascade in from the top under a big clock; each new banner pushes the stack down and older ones collapse into a deck. The key notification lands with an accent icon and glow. For 'my phone blew up', sales pings, messages, alerts, proof of results.",
+  "kind": "live",
+  "category": "ui",
+  "purpose": ["proof", "app", "story", "stat"],
+  "layouts": ["FULL_BROLL", "AROLL_TOP_CARD"],
+  "duration": [2.0, 5.5],
+  "props": {
+    "type": "object",
+    "required": ["notifications"],
+    "properties": {
+      "notifications": {
+        "type": "array", "minItems": 2, "maxItems": 5,
+        "items": {
+          "type": "object", "required": ["title"],
+          "properties": {
+            "app": {"type": "string", "default": "App", "maxLength": 16, "description": "generic app name, e.g. 'Payments', 'Messages' (never a real brand)"},
+            "title": {"type": "string", "minLength": 1, "maxLength": 40},
+            "body": {"type": "string", "default": "", "maxLength": 90},
+            "time": {"type": "string", "default": "now", "maxLength": 10},
+            "icon": {"type": "string", "default": "", "maxLength": 32, "description": "lucide icon name (e.g. banknote, mail, heart, shopping-bag)"}
+          },
+          "additionalProperties": false
+        },
+        "description": "in arrival order; the last one ends on top"
+      },
+      "clock": {"type": "string", "default": "9:41", "maxLength": 8, "description": "lock-screen time ('' hides the clock)"},
+      "date": {"type": "string", "default": "", "maxLength": 24},
+      "key_index": {"type": ["integer", "null"], "default": null, "minimum": 0, "maximum": 4, "description": "notification that lands with the accent (default: last)"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the key notification arrives"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "notifications[{app<=16,title<=40,body?<=90,time?,icon?}] 2-5 (req), clock?, date?, key_index?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ui.chat_thread",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["notification", "phone", "alert", "sales", "lockscreen", "ping"],
+  "source": {"block": "notification-cascade, macos-notification (motion only)", "license": "Apache-2.0", "notes": "Drop-in + restack-by-pitch adapted from notification-cascade; VBase original generic banners, Lucide (ISC) icons inlined at build."}
+}

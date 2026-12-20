@@ -1,0 +1,32 @@
+{
+  "id": "ui.qr_card",
+  "name": "QR card",
+  "description": "A real, scannable QR code (encoded at build time) on a light plate inside a floating glass card, with a title and the short URL; accent brackets lock on and a scan line sweeps across. For links, free guides, sign-ups, 'scan to get it'.",
+  "kind": "live",
+  "category": "ui",
+  "purpose": ["cta", "product", "tool", "proof"],
+  "layouts": ["FULL_BROLL", "AROLL_TOP_CARD"],
+  "duration": [1.8, 5.0],
+  "props": {
+    "type": "object",
+    "required": ["url"],
+    "properties": {
+      "url": {"type": "string", "minLength": 1, "maxLength": 80, "description": "what the code encodes (keep it short; shorter = bigger modules)"},
+      "label": {"type": "string", "default": "", "maxLength": 32, "description": "URL text shown under the code (default: url without https://)"},
+      "title": {"type": "string", "default": "", "maxLength": 40},
+      "subtitle": {"type": "string", "default": "", "maxLength": 56},
+      "eyebrow": {"type": "string", "default": "Scan me", "maxLength": 16},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the brackets lock on and the scan line sweeps"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "url<=80 (req), label?<=32, title?<=40, subtitle?<=56, eyebrow?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ui.search_bar",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["qr", "link", "scan", "url", "download", "free guide"],
+  "source": {"block": null, "license": "MIT", "notes": "VBase original. QR encoder recipes/ui/_qr.mjs (byte mode, ECC M, v1-6, 7-mask penalty selection) written for VBase from the ISO 18004 tables; verified by OpenCV decode of rendered snapshots."}
+}

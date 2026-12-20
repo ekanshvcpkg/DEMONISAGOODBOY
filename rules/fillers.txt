@@ -1,0 +1,19 @@
+# Filler words (§11.2). "always" = drop wherever it stands alone.
+# "start" = drop only at the start of a sentence, judged in context by the planner.
+always: um
+always: umm
+always: uh
+always: uhh
+always: er
+always: erm
+always: ah
+always: hmm
+always: mm
+start: like
+start: you know
+start: i mean
+start: basically
+start: actually
+start: so
+start: okay so
+start: right so

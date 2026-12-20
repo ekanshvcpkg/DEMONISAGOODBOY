@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recipe manifest (\u00a710.1)",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "category",
+    "purpose",
+    "layouts",
+    "duration",
+    "props",
+    "fallback",
+    "gpu",
+    "tags",
+    "source"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(chapter|data|ui|place|diag|aroll|ovl|3d|hook|cta|type)\\.[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "live",
+        "loop_overlay",
+        "aroll"
+      ]
+    },
+    "category": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "layouts": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "AROLL_FULL",
+          "AROLL_PUNCHIN",
+          "AROLL_TEXT_BEHIND",
+          "AROLL_TOP_CARD",
+          "AROLL_LOWER_LABEL",
+          "FULL_BROLL",
+          "FULL_GRAPHIC",
+          "BROLL_WITH_VOICE_CAPTIONS",
+          "SPLIT"
+        ]
+      }
+    },
+    "duration": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "props": {
+      "type": "object"
+    },
+    "props_hint": {
+      "type": "string"
+    },
+    "fallback": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gpu": {
+      "enum": [
+        "none",
+        "webgl",
+        "webgpu"
+      ]
+    },
+    "css3d_fallback": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text_card": {
+      "type": "boolean"
+    },
+    "key_moment_prop": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "loop_bg": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "license"
+      ],
+      "properties": {
+        "block": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+[
+  {"a": {"title": "Job", "points": ["Fixed salary", "Boss sets the hours"]}, "b": {"title": "Freelance", "points": ["Uncapped income", "You pick the clients"]}, "winner": "b"},
+  {"a": {"title": "Savings account", "points": ["Safe but slow growth", "Loses value to inflation", "Easy to withdraw any day"], "stat": "3.5%"}, "b": {"title": "Index fund SIP", "points": ["Compounds over decades", "Beats inflation long run", "Needs patience, no panic"], "stat": "12%"}, "winner": "b", "winner_tag": "BETTER BET"},
+  {"a": {"title": "Talent"}, "b": {"title": "Consistency"}}
+]

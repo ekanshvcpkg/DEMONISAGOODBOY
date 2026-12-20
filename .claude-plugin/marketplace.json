@@ -1,0 +1,11 @@
+{
+  "name": "vbase-local",
+  "owner": { "name": "VBase" },
+  "plugins": [
+    {
+      "name": "vbase",
+      "source": "./",
+      "description": "VBase: talking-head video -> high-retention short (guided intake, look pick, critic, delivery)."
+    }
+  ]
+}

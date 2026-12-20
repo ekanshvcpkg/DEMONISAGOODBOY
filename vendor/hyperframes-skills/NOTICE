@@ -1,0 +1,13 @@
+VBase bundles unmodified copies of the following skills (documentation for the HyperFrames CLI):
+
+  hyperframes, hyperframes-cli, hyperframes-registry, media-use
+    Copyright HeyGen, Inc. — https://github.com/heygen-com/hyperframes (commit 336a9cf6acd4b742f483b8100d700d2771b51905)
+    Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+  camera-3d-captions
+    https://github.com/heygen-com/hyperframes-community-skills (commit ba7a0bb6d3567d124c51f6074625043bfe0b32eb)
+    Licensed under the Apache License, Version 2.0 (see camera-3d-captions/LICENSE).
+
+VBase's own code does not copy these files' text; its orchestrator, workers and critic read them as references.
+VBase never uses HeyGen sign-in, credits, cloud render, "media-use generate" or the usage beacon
+(HYPERFRAMES_NO_TELEMETRY=1 is always set; the engine refuses those subcommands).

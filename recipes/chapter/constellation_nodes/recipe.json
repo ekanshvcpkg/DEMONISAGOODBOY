@@ -1,0 +1,30 @@
+{
+  "id": "chapter.constellation_nodes",
+  "name": "Constellation nodes",
+  "description": "Recurring chapter map: the list as a glowing star constellation, one node per item joined in order. Each return, the next node ignites, its incoming edge draws in the accent and its label grows.",
+  "kind": "live",
+  "category": "chapter",
+  "purpose": ["list_item", "chapter"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.2, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["items", "active"],
+    "properties": {
+      "items": {"type": "array", "minItems": 2, "maxItems": 7, "items": {"type": "string", "minLength": 1, "maxLength": 28}, "description": "The full list, in order (same list every time the map returns)"},
+      "active": {"type": "integer", "minimum": 1, "maximum": 7, "description": "1-based index of the item being introduced now"},
+      "title": {"type": "string", "default": "", "maxLength": 28, "description": "Small caps kicker, e.g. 'the AI stack'"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the active node ignites"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "items [str<=28] (2-7, full list, req), active int 1-based (req), title? str<=28, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "chapter.split_flap_list",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": "abstract.starfield_push",
+  "tags": ["chapter", "list", "constellation", "nodes", "network", "steps"],
+  "source": {"block": "constellation-hub", "license": "Apache-2.0", "notes": "Adapted idea: ordered connector draws with real path lengths and the active node brightening; VBase original layout (vertical chain for 9:16), starfield and markup."}
+}

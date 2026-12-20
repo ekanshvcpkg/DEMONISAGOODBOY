@@ -1,0 +1,31 @@
+{
+  "id": "place.skyline_svg",
+  "name": "Skyline (procedural)",
+  "description": "A stylised night skyline generated from the city name: three parallax silhouette layers with lit windows, blinking roof beacons and haze; the place name slams in on the key word.",
+  "kind": "live",
+  "category": "place",
+  "purpose": ["place", "mood"],
+  "layouts": ["FULL_BROLL"],
+  "duration": [1.2, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["label"],
+    "properties": {
+      "label": {"type": "string", "minLength": 1, "maxLength": 18, "description": "The place name shown big, e.g. 'Dubai'"},
+      "city": {"type": "string", "default": "", "maxLength": 40, "description": "Known city to look up coordinates/country (defaults to label)"},
+      "kicker": {"type": "string", "default": "", "maxLength": 24, "description": "Small caps line above; defaults to the country"},
+      "sublabel": {"type": "string", "default": "", "maxLength": 30, "description": "Optional line under the name, e.g. 'avg rent ₹45k'"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the name lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "label str<=18 (req), city?, kicker? str<=24, sublabel? str<=30, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "place.city_pin_map",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["place", "city", "skyline", "night", "urban", "move abroad"],
+  "source": {"block": null, "license": "VBase original", "notes": "Procedural seeded skyline; no catalog block. Coordinates from assets/geo/cities.json."}
+}

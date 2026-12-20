@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  VBase scene loop: tech.hologram_scan
+  group=tech  rendered length = duration + 1 s = 9 s (the extra second is the seam crossfade)
+  Look adapted from the HyperFrames catalog block `hologram` (Apache-2.0; WebGPU shape effect there): self-made three.js wireframe geodesic sphere + inner point cloud + projector rings, additive, with a scan band sweeping it (shader); one full turn per period (exactly periodic).
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style><style>/* value gain so highlights reach the gradient map's accent/near-white stops */ #root{filter:brightness(2.8)}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+<canvas id="gl" width="1080" height="1920"></canvas>
+
+</div>
+<script type="module">
+import * as THREE from "./assets/vendor/three.module.js";
+const P=8, W=1080, H=1920, TAU=Math.PI*2;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),antialias:true,alpha:false,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(W,H,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping;
+// studio environment: dark room + emissive strips -> PMREM (three's RoomEnvironment addon is not vendored)
+function makeEnv(strips){
+  const es = new THREE.Scene();
+  es.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20), new THREE.MeshBasicMaterial({color:0x030303, side:THREE.BackSide})));
+  for (const s of strips){ const m = new THREE.Mesh(new THREE.PlaneGeometry(s.w,s.h), new THREE.MeshBasicMaterial({color:new THREE.Color(s.i,s.i,s.i), side:THREE.DoubleSide})); m.position.set(...s.p); m.lookAt(0,0,0); es.add(m); }
+  const pm = new THREE.PMREMGenerator(renderer); const rt = pm.fromScene(es, 0.02); pm.dispose(); return rt.texture;
+}
+function glowTexture(){
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  const r = g.createRadialGradient(128,128,0,128,128,128); r.addColorStop(0,"rgba(255,255,255,1)"); r.addColorStop(0.25,"rgba(255,255,255,.35)"); r.addColorStop(1,"rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0,0,256,256); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+}
+async function setup(){
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x020202);
+  const camera = new THREE.PerspectiveCamera(32, W/H, 0.1, 100);
+  camera.position.set(0, 1.0, 17); camera.lookAt(0, 0.4, 0);
+  const uni = { uScan:{value:0}, uBase:{value:0.32} };
+  const lineMat = new THREE.ShaderMaterial({ uniforms: uni, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    vertexShader:`varying float vY; varying float vZ; void main(){ vec4 w = modelMatrix*vec4(position,1.); vY = w.y; vec4 mv = viewMatrix*w; vZ = -mv.z; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader:`uniform float uScan; uniform float uBase; varying float vY; varying float vZ; void main(){ float s = exp(-pow((vY-uScan)/.12,2.)); float depth = smoothstep(16.,10.,vZ); gl_FragColor = vec4(vec3(1.), (uBase*(.35+.65*depth) + 1.1*s)); }` });
+  const grp = new THREE.Group(); grp.position.y = 0.4; scene.add(grp);
+  const ico = new THREE.IcosahedronGeometry(2.4, 2);
+  grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(ico, 1), lineMat));
+  const inner = new THREE.IcosahedronGeometry(1.3, 1);
+  grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(inner, 1), lineMat));
+  const rnd = mulberry32(8); const pts = [];
+  for (let i=0;i<900;i++){ const u = rnd()*2-1, th = rnd()*TAU, r = 2.2*Math.cbrt(rnd()); const s = Math.sqrt(1-u*u); pts.push(r*s*Math.cos(th), r*u, r*s*Math.sin(th)); }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.Float32BufferAttribute(pts,3));
+  grp.add(new THREE.Points(pg, new THREE.PointsMaterial({color:0x777777, size:0.035, transparent:true, opacity:0.7, depthWrite:false, blending:THREE.AdditiveBlending})));
+  // projector rings below
+  for (let i=0;i<4;i++){
+    const ring = new THREE.Mesh(new THREE.RingGeometry(1.4+i*0.55, 1.42+i*0.55, 128), new THREE.MeshBasicMaterial({color:0x666666, transparent:true, opacity:0.5-i*0.1, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending}));
+    ring.rotation.x = -Math.PI/2; ring.position.y = -2.6; scene.add(ring);
+  }
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 1.3, 2.2, 64, 1, true), new THREE.MeshBasicMaterial({color:0x1c1c1c, transparent:true, opacity:0.35, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending}));
+  beam.position.y = -1.5;
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(), color:0x303030, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+  glow.scale.set(9,9,1); glow.position.set(0,0.4,-2); scene.add(glow);
+  renderer.toneMapping = THREE.NoToneMapping;
+  return function renderAt(t){
+    const a = TAU*t/P;
+    grp.rotation.y = a; grp.rotation.x = 0.25 + 0.05*Math.sin(a);
+    uni.uScan.value = 0.4 + 2.9*Math.sin(2*a);
+    renderer.render(scene, camera);
+  };
+
+  // body returns function renderAt(t)
+}
+window.__hf=window.__hf||{}; window.__hf.buildReady=window.__hf.buildReady||{};
+const ready=setup().then(renderAt=>{
+  window.__vbRender=renderAt;
+  window.addEventListener("hf-seek",e=>renderAt(e.detail.time));
+  renderAt(0);
+  const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:9,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;
+});
+window.__hf.buildReady.loop=ready;
+ready.catch(e=>console.error(String(e)));
+</script>
+</body></html>

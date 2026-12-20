@@ -1,0 +1,38 @@
+{
+  "id": "place.flight_arc",
+  "name": "Flight arc",
+  "description": "Two cities on a stylised dark map (a globe for long hauls): a curved flight arc draws from origin to destination with a plane riding its tip; the destination pin lands on the key word while the distance counts up.",
+  "kind": "live",
+  "category": "place",
+  "purpose": ["place"],
+  "layouts": ["FULL_BROLL"],
+  "duration": [1.5, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["from", "to"],
+    "properties": {
+      "from": {"anyOf": [
+        {"type": "string", "minLength": 1, "maxLength": 40},
+        {"type": "object", "required": ["label"], "properties": {"label": {"type": "string", "minLength": 1, "maxLength": 18}, "city": {"type": "string", "maxLength": 40}, "lat": {"type": "number", "minimum": -85, "maximum": 85}, "lon": {"type": "number", "minimum": -180, "maximum": 180}}, "additionalProperties": false}
+      ], "description": "Origin: known city name or {label, city|lat+lon}"},
+      "to": {"anyOf": [
+        {"type": "string", "minLength": 1, "maxLength": 40},
+        {"type": "object", "required": ["label"], "properties": {"label": {"type": "string", "minLength": 1, "maxLength": 18}, "city": {"type": "string", "maxLength": 40}, "lat": {"type": "number", "minimum": -85, "maximum": 85}, "lon": {"type": "number", "minimum": -180, "maximum": 180}}, "additionalProperties": false}
+      ], "description": "Destination: known city name or {label, city|lat+lon}"},
+      "kicker": {"type": "string", "default": "", "maxLength": 24, "description": "Small caps line above the route, e.g. 'the move'"},
+      "from_label": {"type": "string", "default": "", "maxLength": 16, "description": "Override for the heading's origin text"},
+      "to_label": {"type": "string", "default": "", "maxLength": 16, "description": "Override for the heading's destination text"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the plane lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "from city|{label,city|lat+lon} (req), to city|{...} (req), kicker? str<=24, land_at? word (arrival)",
+  "key_moment_prop": "land_at",
+  "fallback": "place.city_pin_map",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["place", "travel", "flight", "move abroad", "migration", "route"],
+  "source": {"block": "nyc-paris-flight, us-map-flow", "license": "Apache-2.0", "notes": "Idea from nyc-paris-flight (plane riding an arc) and us-map-flow (drawn flows); VBase bakes great-circle arcs with d3-geo at build time and drives the plane with a seek-safe setter."}
+}

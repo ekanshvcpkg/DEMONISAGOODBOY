@@ -1,0 +1,1467 @@
+{
+ "version": 1,
+ "source": {
+  "path": "<synthetic>",
+  "hash": "",
+  "duration": 27.2,
+  "fps": 30,
+  "frames": 816,
+  "width": 1080,
+  "height": 1920,
+  "orig": {
+   "path": "<repo>/tests/fixtures/generated/synth_talk_9x16.mp4",
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "duration": 27.223688,
+   "vcodec": "h264",
+   "acodec": "aac",
+   "sample_rate": 48000,
+   "audio_bitrate": 166622,
+   "video_bitrate": 242989,
+   "has_audio": true
+  },
+  "crop": null,
+  "upscaled": false,
+  "punch_in_headroom": 1.0,
+  "normalized_size": [
+   1080,
+   1920
+  ]
+ },
+ "transcriber": "faster-whisper:medium.en:cpu",
+ "vad": "silero",
+ "words": [
+  {
+   "text": "Three",
+   "start": 0.0,
+   "end": 0.18,
+   "conf": 0.13,
+   "id": "w1",
+   "flags": [
+    "low_conf"
+   ],
+   "sentence": "s1"
+  },
+  {
+   "text": "skills",
+   "start": 0.18,
+   "end": 0.46,
+   "conf": 0.957,
+   "id": "w2",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "that",
+   "start": 0.46,
+   "end": 0.66,
+   "conf": 0.99,
+   "id": "w3",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "will",
+   "start": 0.66,
+   "end": 0.86,
+   "conf": 0.987,
+   "id": "w4",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "pay",
+   "start": 0.86,
+   "end": 1.06,
+   "conf": 0.997,
+   "id": "w5",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "you",
+   "start": 1.06,
+   "end": 1.24,
+   "conf": 0.987,
+   "id": "w6",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "one",
+   "start": 1.24,
+   "end": 1.46,
+   "conf": 0.714,
+   "id": "w7",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "lakh",
+   "start": 1.46,
+   "end": 1.7,
+   "conf": 0.974,
+   "id": "w8",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "a",
+   "start": 1.7,
+   "end": 1.82,
+   "conf": 0.985,
+   "id": "w9",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "month",
+   "start": 1.82,
+   "end": 2.04,
+   "conf": 1.0,
+   "id": "w10",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "in",
+   "start": 2.04,
+   "end": 2.3,
+   "conf": 0.994,
+   "id": "w11",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "2026.",
+   "start": 2.3,
+   "end": 3.1,
+   "conf": 0.98,
+   "id": "w12",
+   "flags": [],
+   "sentence": "s1"
+  },
+  {
+   "text": "Um,",
+   "start": 3.8,
+   "end": 4.28,
+   "conf": 0.057,
+   "id": "w13",
+   "flags": [
+    "filler",
+    "low_conf"
+   ],
+   "sentence": "s2"
+  },
+  {
+   "text": "most",
+   "start": 4.9,
+   "end": 5.1,
+   "conf": 0.885,
+   "id": "w14",
+   "flags": [],
+   "sentence": "s2"
+  },
+  {
+   "text": "people",
+   "start": 5.1,
+   "end": 5.36,
+   "conf": 0.998,
+   "id": "w15",
+   "flags": [],
+   "sentence": "s2"
+  },
+  {
+   "text": "learn",
+   "start": 5.36,
+   "end": 5.62,
+   "conf": 0.991,
+   "id": "w16",
+   "flags": [],
+   "sentence": "s2"
+  },
+  {
+   "text": "the",
+   "start": 5.62,
+   "end": 5.8,
+   "conf": 0.997,
+   "id": "w17",
+   "flags": [],
+   "sentence": "s2"
+  },
+  {
+   "text": "wrong",
+   "start": 5.8,
+   "end": 5.94,
+   "conf": 0.999,
+   "id": "w18",
+   "flags": [],
+   "sentence": "s2"
+  },
+  {
+   "text": "things.",
+   "start": 5.94,
+   "end": 6.36,
+   "conf": 0.995,
+   "id": "w19",
+   "flags": [],
+   "sentence": "s2"
+  },
+  {
+   "text": "Number",
+   "start": 7.2,
+   "end": 7.36,
+   "conf": 0.902,
+   "id": "w20",
+   "flags": [],
+   "sentence": "s3"
+  },
+  {
+   "text": "one",
+   "start": 7.36,
+   "end": 7.56,
+   "conf": 0.863,
+   "id": "w21",
+   "flags": [],
+   "sentence": "s3"
+  },
+  {
+   "text": "is",
+   "start": 7.56,
+   "end": 7.78,
+   "conf": 0.992,
+   "id": "w22",
+   "flags": [],
+   "sentence": "s3"
+  },
+  {
+   "text": "Excel.",
+   "start": 7.78,
+   "end": 8.12,
+   "conf": 0.873,
+   "id": "w23",
+   "flags": [],
+   "sentence": "s3"
+  },
+  {
+   "text": "You",
+   "start": 9.14,
+   "end": 9.3,
+   "conf": 0.995,
+   "id": "w24",
+   "flags": [],
+   "sentence": "s4"
+  },
+  {
+   "text": "can",
+   "start": 9.3,
+   "end": 9.44,
+   "conf": 0.999,
+   "id": "w25",
+   "flags": [],
+   "sentence": "s4"
+  },
+  {
+   "text": "learn",
+   "start": 9.44,
+   "end": 9.62,
+   "conf": 0.999,
+   "id": "w26",
+   "flags": [],
+   "sentence": "s4"
+  },
+  {
+   "text": "it",
+   "start": 9.62,
+   "end": 9.74,
+   "conf": 0.993,
+   "id": "w27",
+   "flags": [],
+   "sentence": "s4"
+  },
+  {
+   "text": "in",
+   "start": 9.74,
+   "end": 9.96,
+   "conf": 0.997,
+   "id": "w28",
+   "flags": [],
+   "sentence": "s4"
+  },
+  {
+   "text": "30",
+   "start": 9.96,
+   "end": 10.16,
+   "conf": 0.953,
+   "id": "w29",
+   "flags": [],
+   "sentence": "s4"
+  },
+  {
+   "text": "minutes",
+   "start": 10.16,
+   "end": 10.42,
+   "conf": 0.99,
+   "id": "w30",
+   "flags": [],
+   "sentence": "s4"
+  },
+  {
+   "text": "every",
+   "start": 10.42,
+   "end": 10.74,
+   "conf": 0.9,
+   "id": "w31",
+   "flags": [],
+   "sentence": "s4"
+  },
+  {
+   "text": "day.",
+   "start": 10.74,
+   "end": 11.06,
+   "conf": 1.0,
+   "id": "w32",
+   "flags": [],
+   "sentence": "s4"
+  },
+  {
+   "text": "Number",
+   "start": 11.8,
+   "end": 11.96,
+   "conf": 0.997,
+   "id": "w33",
+   "flags": [
+    "retake"
+   ],
+   "sentence": "s5"
+  },
+  {
+   "text": "two",
+   "start": 11.96,
+   "end": 12.22,
+   "conf": 0.976,
+   "id": "w34",
+   "flags": [
+    "retake"
+   ],
+   "sentence": "s5"
+  },
+  {
+   "text": "is...",
+   "start": 12.22,
+   "end": 13.42,
+   "conf": 0.601,
+   "id": "w35",
+   "flags": [
+    "retake"
+   ],
+   "sentence": "s5"
+  },
+  {
+   "text": "Number",
+   "start": 13.42,
+   "end": 13.96,
+   "conf": 0.929,
+   "id": "w36",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "two",
+   "start": 13.96,
+   "end": 14.24,
+   "conf": 0.985,
+   "id": "w37",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "is",
+   "start": 14.24,
+   "end": 14.38,
+   "conf": 0.999,
+   "id": "w38",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "SQL,",
+   "start": 14.38,
+   "end": 14.86,
+   "conf": 0.992,
+   "id": "w39",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "the",
+   "start": 15.28,
+   "end": 15.4,
+   "conf": 0.98,
+   "id": "w40",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "language",
+   "start": 15.4,
+   "end": 15.64,
+   "conf": 0.987,
+   "id": "w41",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "of",
+   "start": 15.64,
+   "end": 15.86,
+   "conf": 0.998,
+   "id": "w42",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "every",
+   "start": 15.86,
+   "end": 16.2,
+   "conf": 0.984,
+   "id": "w43",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "data",
+   "start": 16.2,
+   "end": 16.38,
+   "conf": 0.977,
+   "id": "w44",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "team.",
+   "start": 16.38,
+   "end": 16.8,
+   "conf": 0.995,
+   "id": "w45",
+   "flags": [],
+   "sentence": "s6"
+  },
+  {
+   "text": "Uh,",
+   "start": 17.66,
+   "end": 17.72,
+   "conf": 0.162,
+   "id": "w46",
+   "flags": [
+    "filler",
+    "low_conf"
+   ],
+   "sentence": "s7"
+  },
+  {
+   "text": "number",
+   "start": 18.12,
+   "end": 18.38,
+   "conf": 0.962,
+   "id": "w47",
+   "flags": [],
+   "sentence": "s7"
+  },
+  {
+   "text": "three",
+   "start": 18.38,
+   "end": 18.64,
+   "conf": 0.994,
+   "id": "w48",
+   "flags": [],
+   "sentence": "s7"
+  },
+  {
+   "text": "is",
+   "start": 18.64,
+   "end": 18.84,
+   "conf": 0.998,
+   "id": "w49",
+   "flags": [],
+   "sentence": "s7"
+  },
+  {
+   "text": "Python.",
+   "start": 18.84,
+   "end": 19.24,
+   "conf": 0.905,
+   "id": "w50",
+   "flags": [],
+   "sentence": "s7"
+  },
+  {
+   "text": "Companies",
+   "start": 20.06,
+   "end": 20.36,
+   "conf": 0.989,
+   "id": "w51",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "in",
+   "start": 20.36,
+   "end": 20.64,
+   "conf": 0.994,
+   "id": "w52",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "Bangalore,",
+   "start": 20.64,
+   "end": 20.98,
+   "conf": 0.987,
+   "id": "w53",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "Dubai,",
+   "start": 21.08,
+   "end": 21.36,
+   "conf": 0.996,
+   "id": "w54",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "and",
+   "start": 21.54,
+   "end": 21.78,
+   "conf": 0.998,
+   "id": "w55",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "London",
+   "start": 21.78,
+   "end": 22.04,
+   "conf": 0.999,
+   "id": "w56",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "are",
+   "start": 22.04,
+   "end": 22.3,
+   "conf": 0.95,
+   "id": "w57",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "hiring",
+   "start": 22.3,
+   "end": 22.62,
+   "conf": 1.0,
+   "id": "w58",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "for",
+   "start": 22.62,
+   "end": 22.84,
+   "conf": 0.999,
+   "id": "w59",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "all",
+   "start": 22.84,
+   "end": 23.04,
+   "conf": 0.999,
+   "id": "w60",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "three",
+   "start": 23.04,
+   "end": 23.26,
+   "conf": 0.997,
+   "id": "w61",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "right",
+   "start": 23.26,
+   "end": 23.46,
+   "conf": 0.995,
+   "id": "w62",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "now.",
+   "start": 23.46,
+   "end": 23.9,
+   "conf": 1.0,
+   "id": "w63",
+   "flags": [],
+   "sentence": "s8"
+  },
+  {
+   "text": "Comment",
+   "start": 25.04,
+   "end": 25.34,
+   "conf": 0.998,
+   "id": "w64",
+   "flags": [],
+   "sentence": "s9"
+  },
+  {
+   "text": "which",
+   "start": 25.34,
+   "end": 25.58,
+   "conf": 0.982,
+   "id": "w65",
+   "flags": [],
+   "sentence": "s9"
+  },
+  {
+   "text": "one",
+   "start": 25.58,
+   "end": 25.78,
+   "conf": 0.997,
+   "id": "w66",
+   "flags": [],
+   "sentence": "s9"
+  },
+  {
+   "text": "you",
+   "start": 25.78,
+   "end": 25.9,
+   "conf": 0.999,
+   "id": "w67",
+   "flags": [],
+   "sentence": "s9"
+  },
+  {
+   "text": "are",
+   "start": 25.9,
+   "end": 26.06,
+   "conf": 0.985,
+   "id": "w68",
+   "flags": [],
+   "sentence": "s9"
+  },
+  {
+   "text": "stucking",
+   "start": 26.06,
+   "end": 26.4,
+   "conf": 0.614,
+   "id": "w69",
+   "flags": [],
+   "sentence": "s9"
+  },
+  {
+   "text": "with.",
+   "start": 26.4,
+   "end": 26.58,
+   "conf": 0.999,
+   "id": "w70",
+   "flags": [],
+   "sentence": "s9"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "from": "w1",
+   "to": "w12",
+   "text": "Three skills that will pay you one lakh a month in 2026.",
+   "start": 0.0,
+   "end": 3.1
+  },
+  {
+   "id": "s2",
+   "from": "w13",
+   "to": "w19",
+   "text": "Um, most people learn the wrong things.",
+   "start": 3.8,
+   "end": 6.36
+  },
+  {
+   "id": "s3",
+   "from": "w20",
+   "to": "w23",
+   "text": "Number one is Excel.",
+   "start": 7.2,
+   "end": 8.12
+  },
+  {
+   "id": "s4",
+   "from": "w24",
+   "to": "w32",
+   "text": "You can learn it in 30 minutes every day.",
+   "start": 9.14,
+   "end": 11.06
+  },
+  {
+   "id": "s5",
+   "from": "w33",
+   "to": "w35",
+   "text": "Number two is...",
+   "start": 11.8,
+   "end": 13.42
+  },
+  {
+   "id": "s6",
+   "from": "w36",
+   "to": "w45",
+   "text": "Number two is SQL, the language of every data team.",
+   "start": 13.42,
+   "end": 16.8
+  },
+  {
+   "id": "s7",
+   "from": "w46",
+   "to": "w50",
+   "text": "Uh, number three is Python.",
+   "start": 17.66,
+   "end": 19.24
+  },
+  {
+   "id": "s8",
+   "from": "w51",
+   "to": "w63",
+   "text": "Companies in Bangalore, Dubai, and London are hiring for all three right now.",
+   "start": 20.06,
+   "end": 23.9
+  },
+  {
+   "id": "s9",
+   "from": "w64",
+   "to": "w70",
+   "text": "Comment which one you are stucking with.",
+   "start": 25.04,
+   "end": 26.58
+  }
+ ],
+ "takes": [
+  {
+   "id": "t1",
+   "from": "w33",
+   "to": "w35",
+   "status": "abandoned",
+   "reason": "repeated 'number two is' at w36"
+  }
+ ],
+ "speech": [
+  [
+   0.0,
+   3.2
+  ],
+  [
+   4.0,
+   4.4
+  ],
+  [
+   4.9,
+   6.4
+  ],
+  [
+   7.2,
+   8.3
+  ],
+  [
+   9.2,
+   11.1
+  ],
+  [
+   11.7,
+   12.7
+  ],
+  [
+   13.8,
+   15.0
+  ],
+  [
+   15.3,
+   16.8
+  ],
+  [
+   17.5,
+   17.9
+  ],
+  [
+   18.1,
+   19.3
+  ],
+  [
+   20.0,
+   21.4
+  ],
+  [
+   21.6,
+   23.8
+  ],
+  [
+   25.1,
+   26.7
+  ]
+ ],
+ "pauses": [
+  {
+   "after": "w12",
+   "before": "w13",
+   "start": 3.1,
+   "end": 3.8,
+   "dur": 0.7,
+   "kind": "inter"
+  },
+  {
+   "after": "w13",
+   "before": "w14",
+   "start": 4.28,
+   "end": 4.9,
+   "dur": 0.62,
+   "kind": "intra"
+  },
+  {
+   "after": "w19",
+   "before": "w20",
+   "start": 6.36,
+   "end": 7.2,
+   "dur": 0.84,
+   "kind": "inter"
+  },
+  {
+   "after": "w23",
+   "before": "w24",
+   "start": 8.12,
+   "end": 9.14,
+   "dur": 1.02,
+   "kind": "inter"
+  },
+  {
+   "after": "w32",
+   "before": "w33",
+   "start": 11.06,
+   "end": 11.8,
+   "dur": 0.74,
+   "kind": "inter"
+  },
+  {
+   "after": "w39",
+   "before": "w40",
+   "start": 14.86,
+   "end": 15.28,
+   "dur": 0.42,
+   "kind": "intra"
+  },
+  {
+   "after": "w45",
+   "before": "w46",
+   "start": 16.8,
+   "end": 17.66,
+   "dur": 0.86,
+   "kind": "inter"
+  },
+  {
+   "after": "w46",
+   "before": "w47",
+   "start": 17.72,
+   "end": 18.12,
+   "dur": 0.4,
+   "kind": "intra"
+  },
+  {
+   "after": "w50",
+   "before": "w51",
+   "start": 19.24,
+   "end": 20.06,
+   "dur": 0.82,
+   "kind": "inter"
+  },
+  {
+   "after": "w53",
+   "before": "w54",
+   "start": 20.98,
+   "end": 21.08,
+   "dur": 0.1,
+   "kind": "intra"
+  },
+  {
+   "after": "w54",
+   "before": "w55",
+   "start": 21.36,
+   "end": 21.54,
+   "dur": 0.18,
+   "kind": "intra"
+  },
+  {
+   "after": "w63",
+   "before": "w64",
+   "start": 23.9,
+   "end": 25.04,
+   "dur": 1.14,
+   "kind": "inter"
+  },
+  {
+   "after": "w70",
+   "before": null,
+   "start": 26.58,
+   "end": 27.2,
+   "dur": 0.62,
+   "kind": "tail"
+  }
+ ],
+ "gap_sounds": [],
+ "prosody": {
+  "words": {
+   "w1": {
+    "pitch": 270.7,
+    "rms_db": -14.6,
+    "stretch": 0.036,
+    "score": 5.255
+   },
+   "w2": {
+    "pitch": 202.1,
+    "rms_db": -12.7,
+    "stretch": 0.0467,
+    "score": 3.141
+   },
+   "w3": {
+    "pitch": 201.1,
+    "rms_db": -12.5,
+    "stretch": 0.05,
+    "score": -3.473
+   },
+   "w4": {
+    "pitch": 205.3,
+    "rms_db": -12.9,
+    "stretch": 0.05,
+    "score": -3.541
+   },
+   "w5": {
+    "pitch": 202.3,
+    "rms_db": -11.9,
+    "stretch": 0.0667,
+    "score": 3.498
+   },
+   "w6": {
+    "pitch": 178.5,
+    "rms_db": -16.4,
+    "stretch": 0.06,
+    "score": -5.673
+   },
+   "w7": {
+    "pitch": 200.8,
+    "rms_db": -14.7,
+    "stretch": 0.0733,
+    "score": 3.693
+   },
+   "w8": {
+    "pitch": 205.1,
+    "rms_db": -13.9,
+    "stretch": 0.06,
+    "score": 4.093
+   },
+   "w9": {
+    "pitch": 219.5,
+    "rms_db": -19.4,
+    "stretch": 0.12,
+    "score": -5.596
+   },
+   "w10": {
+    "pitch": 189.9,
+    "rms_db": -16.0,
+    "stretch": 0.044,
+    "score": 1.398
+   },
+   "w11": {
+    "pitch": 195.0,
+    "rms_db": -19.1,
+    "stretch": 0.13,
+    "score": -5.895
+   },
+   "w12": {
+    "pitch": 200.5,
+    "rms_db": -16.4,
+    "stretch": 0.2,
+    "score": 4.044
+   },
+   "w13": {
+    "pitch": 174.2,
+    "rms_db": -12.7,
+    "stretch": 0.24,
+    "score": -1.18
+   },
+   "w14": {
+    "pitch": 218.0,
+    "rms_db": -12.8,
+    "stretch": 0.05,
+    "score": 3.409
+   },
+   "w15": {
+    "pitch": 225.5,
+    "rms_db": -15.1,
+    "stretch": 0.0433,
+    "score": 2.666
+   },
+   "w16": {
+    "pitch": 209.3,
+    "rms_db": -12.3,
+    "stretch": 0.052,
+    "score": 3.501
+   },
+   "w17": {
+    "pitch": 219.9,
+    "rms_db": -13.6,
+    "stretch": 0.06,
+    "score": -3.492
+   },
+   "w18": {
+    "pitch": 148.8,
+    "rms_db": -12.9,
+    "stretch": 0.028,
+    "score": 1.593
+   },
+   "w19": {
+    "pitch": 143.6,
+    "rms_db": -18.6,
+    "stretch": 0.07,
+    "score": -0.566
+   },
+   "w20": {
+    "pitch": 246.5,
+    "rms_db": -13.7,
+    "stretch": 0.0267,
+    "score": 3.614
+   },
+   "w21": {
+    "pitch": 203.5,
+    "rms_db": -12.4,
+    "stretch": 0.0667,
+    "score": 4.7
+   },
+   "w22": {
+    "pitch": 167.3,
+    "rms_db": -17.6,
+    "stretch": 0.11,
+    "score": -6.089
+   },
+   "w23": {
+    "pitch": 137.5,
+    "rms_db": -17.0,
+    "stretch": 0.068,
+    "score": 0.787
+   },
+   "w24": {
+    "pitch": 253.6,
+    "rms_db": -16.4,
+    "stretch": 0.0533,
+    "score": -3.935
+   },
+   "w25": {
+    "pitch": 259.3,
+    "rms_db": -16.0,
+    "stretch": 0.0467,
+    "score": -3.691
+   },
+   "w26": {
+    "pitch": 200.2,
+    "rms_db": -14.8,
+    "stretch": 0.036,
+    "score": 2.06
+   },
+   "w27": {
+    "pitch": 207.1,
+    "rms_db": -18.1,
+    "stretch": 0.06,
+    "score": -5.765
+   },
+   "w28": {
+    "pitch": 192.5,
+    "rms_db": -17.7,
+    "stretch": 0.11,
+    "score": -5.52
+   },
+   "w29": {
+    "pitch": 207.0,
+    "rms_db": -16.1,
+    "stretch": 0.1,
+    "score": 3.416
+   },
+   "w30": {
+    "pitch": 191.2,
+    "rms_db": -16.8,
+    "stretch": 0.0371,
+    "score": 1.154
+   },
+   "w31": {
+    "pitch": 161.4,
+    "rms_db": -17.5,
+    "stretch": 0.064,
+    "score": 0.228
+   },
+   "w32": {
+    "pitch": 138.5,
+    "rms_db": -18.8,
+    "stretch": 0.1067,
+    "score": -0.64
+   },
+   "w33": {
+    "pitch": 217.9,
+    "rms_db": -15.0,
+    "stretch": 0.0267,
+    "score": -2.609
+   },
+   "w34": {
+    "pitch": 245.9,
+    "rms_db": -14.5,
+    "stretch": 0.0867,
+    "score": -0.046
+   },
+   "w35": {
+    "pitch": 154.5,
+    "rms_db": -12.0,
+    "stretch": 0.6,
+    "score": -0.072
+   },
+   "w36": {
+    "pitch": 212.0,
+    "rms_db": -13.8,
+    "stretch": 0.09,
+    "score": 3.279
+   },
+   "w37": {
+    "pitch": 175.8,
+    "rms_db": -14.0,
+    "stretch": 0.0933,
+    "score": 3.557
+   },
+   "w38": {
+    "pitch": 153.0,
+    "rms_db": -19.0,
+    "stretch": 0.07,
+    "score": -7.356
+   },
+   "w39": {
+    "pitch": 155.0,
+    "rms_db": -17.4,
+    "stretch": 0.16,
+    "score": 1.673
+   },
+   "w40": {
+    "pitch": 215.6,
+    "rms_db": -14.8,
+    "stretch": 0.04,
+    "score": -4.274
+   },
+   "w41": {
+    "pitch": 215.3,
+    "rms_db": -13.5,
+    "stretch": 0.03,
+    "score": 3.107
+   },
+   "w42": {
+    "pitch": 198.1,
+    "rms_db": -18.1,
+    "stretch": 0.11,
+    "score": -5.577
+   },
+   "w43": {
+    "pitch": 178.3,
+    "rms_db": -15.5,
+    "stretch": 0.068,
+    "score": 1.492
+   },
+   "w44": {
+    "pitch": 155.8,
+    "rms_db": -16.7,
+    "stretch": 0.045,
+    "score": 0.206
+   },
+   "w45": {
+    "pitch": 130.9,
+    "rms_db": -20.7,
+    "stretch": 0.105,
+    "score": -1.582
+   },
+   "w46": {
+    "pitch": 141.0,
+    "rms_db": -20.3,
+    "stretch": 0.03,
+    "score": -6.908
+   },
+   "w47": {
+    "pitch": 197.4,
+    "rms_db": -14.6,
+    "stretch": 0.0433,
+    "score": 2.206
+   },
+   "w48": {
+    "pitch": 213.4,
+    "rms_db": -16.8,
+    "stretch": 0.052,
+    "score": 3.055
+   },
+   "w49": {
+    "pitch": 206.4,
+    "rms_db": -17.4,
+    "stretch": 0.1,
+    "score": -5.169
+   },
+   "w50": {
+    "pitch": 150.1,
+    "rms_db": -14.4,
+    "stretch": 0.0667,
+    "score": 2.268
+   },
+   "w51": {
+    "pitch": 210.8,
+    "rms_db": -15.8,
+    "stretch": 0.0333,
+    "score": 2.07
+   },
+   "w52": {
+    "pitch": 167.9,
+    "rms_db": -16.2,
+    "stretch": 0.14,
+    "score": -5.237
+   },
+   "w53": {
+    "pitch": 167.1,
+    "rms_db": -13.4,
+    "stretch": 0.0378,
+    "score": 2.993
+   },
+   "w54": {
+    "pitch": 157.9,
+    "rms_db": -12.5,
+    "stretch": 0.056,
+    "score": 3.096
+   },
+   "w55": {
+    "pitch": 207.0,
+    "rms_db": -17.4,
+    "stretch": 0.08,
+    "score": -5.255
+   },
+   "w56": {
+    "pitch": 241.1,
+    "rms_db": -13.8,
+    "stretch": 0.0433,
+    "score": 4.474
+   },
+   "w57": {
+    "pitch": 217.7,
+    "rms_db": -12.3,
+    "stretch": 0.0867,
+    "score": -2.777
+   },
+   "w58": {
+    "pitch": 195.9,
+    "rms_db": -14.7,
+    "stretch": 0.0533,
+    "score": 2.235
+   },
+   "w59": {
+    "pitch": 204.4,
+    "rms_db": -16.4,
+    "stretch": 0.0733,
+    "score": -4.924
+   },
+   "w60": {
+    "pitch": 197.9,
+    "rms_db": -14.5,
+    "stretch": 0.0667,
+    "score": -4.348
+   },
+   "w61": {
+    "pitch": 184.8,
+    "rms_db": -17.3,
+    "stretch": 0.044,
+    "score": 2.103
+   },
+   "w62": {
+    "pitch": 140.7,
+    "rms_db": -17.7,
+    "stretch": 0.04,
+    "score": -0.544
+   },
+   "w63": {
+    "pitch": 134.7,
+    "rms_db": -21.5,
+    "stretch": 0.1467,
+    "score": -1.556
+   },
+   "w64": {
+    "pitch": 278.4,
+    "rms_db": -12.4,
+    "stretch": 0.0429,
+    "score": 5.128
+   },
+   "w65": {
+    "pitch": 229.2,
+    "rms_db": -13.4,
+    "stretch": 0.048,
+    "score": -3.159
+   },
+   "w66": {
+    "pitch": 194.5,
+    "rms_db": -13.8,
+    "stretch": 0.0667,
+    "score": 3.867
+   },
+   "w67": {
+    "pitch": 200.9,
+    "rms_db": -15.8,
+    "stretch": 0.04,
+    "score": -5.047
+   },
+   "w68": {
+    "pitch": 188.2,
+    "rms_db": -15.4,
+    "stretch": 0.0533,
+    "score": -5.067
+   },
+   "w69": {
+    "pitch": 154.1,
+    "rms_db": -14.4,
+    "stretch": 0.0425,
+    "score": 1.378
+   },
+   "w70": {
+    "pitch": 147.9,
+    "rms_db": -20.2,
+    "stretch": 0.045,
+    "score": -8.079
+   }
+  },
+  "emphasis_candidates": {
+   "s1": [
+    "w1",
+    "w8"
+   ],
+   "s2": [
+    "w16",
+    "w14"
+   ],
+   "s3": [
+    "w21",
+    "w20"
+   ],
+   "s4": [
+    "w29",
+    "w26"
+   ],
+   "s5": [
+    "w34",
+    "w35"
+   ],
+   "s6": [
+    "w37",
+    "w36"
+   ],
+   "s7": [
+    "w48",
+    "w50"
+   ],
+   "s8": [
+    "w56",
+    "w54"
+   ],
+   "s9": [
+    "w64",
+    "w66"
+   ]
+  },
+  "dramatic_pause_candidates": [
+   "w12",
+   "w50",
+   "w23"
+  ]
+ },
+ "audio_quality": {
+  "lufs": -19.4,
+  "peak_db": -1.9,
+  "noise_floor_db": -37.6,
+  "snr_db": 18.9,
+  "rolloff99_hz": 9105,
+  "compressed": false,
+  "quiet": false,
+  "noisy": false,
+  "needs_cleanup": false,
+  "warnings": []
+ },
+ "face": {
+  "fps": 10.0,
+  "detector": "mediapipe_face_landmarker",
+  "track": [
+   {
+    "t": 0.0,
+    "found": false
+   },
+   {
+    "t": 0.1,
+    "found": false
+   },
+   {
+    "t": 0.2,
+    "found": false
+   },
+   {
+    "t": 0.3,
+    "found": false
+   },
+   {
+    "t": 0.4,
+    "found": false
+   }
+  ],
+  "summary": {
+   "found_ratio": 0.0,
+   "note": "no face found; layouts use default bands"
+  }
+ },
+ "scenes": [],
+ "visual": {
+  "sharpness": 87.1,
+  "exposure_mean": 46.1,
+  "color_cast_ab": [
+   7.28,
+   -0.62
+  ],
+  "resolution": [
+   1080,
+   1920
+  ],
+  "warnings": []
+ },
+ "sheets": {
+  "aroll": "<tmp>/proj0/analysis/sheets/aroll.jpg"
+ },
+ "timings": {
+  "normalize_0": 1.62,
+  "face_src": 1.13,
+  "reframe": 2.49,
+  "face": 0.0,
+  "extract_audio": 0.05,
+  "contact_sheet": 0.27,
+  "visual_quality": 2.15,
+  "vad": 3.85,
+  "audio_quality": 0.14,
+  "scenes": 4.41,
+  "transcript": 192.13,
+  "flags": 0.0,
+  "retakes": 0.0,
+  "gap_sounds": 0.01,
+  "prosody": 0.05
+ }
+}

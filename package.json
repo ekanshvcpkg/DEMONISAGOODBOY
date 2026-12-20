@@ -1,0 +1,21 @@
+{
+  "name": "vbase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VBase: Claude Code plugin that edits talking-head videos into high-retention shorts.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "d3-geo": "3.1.2",
+    "fontkit": "2.0.4",
+    "hyperframes": "0.10.37",
+    "lucide-static": "1.91.0",
+    "three": "0.187.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

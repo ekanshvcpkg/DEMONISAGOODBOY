@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "_doc": "Models and libraries `vbase setup` installs into ~/.vbase. kind=url: checksummed resumable download. kind=prefetch: the library's own downloader runs once (Hugging Face / package caches) into ~/.vbase/models. url=null: PENDING (vendor library not published yet).",
+  "items": [
+    {"id": "mediapipe_face", "kind": "url", "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
+     "dest": "models/mediapipe/face_landmarker.task", "sha256": null, "version": "float16-latest", "bytes_hint": "4 MB", "license": "Apache-2.0", "required_for": "face"},
+    {"id": "mediapipe_pose", "kind": "url", "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
+     "dest": "models/mediapipe/pose_landmarker_lite.task", "sha256": null, "version": "float16-latest", "bytes_hint": "6 MB", "license": "Apache-2.0", "required_for": "body box"},
+    {"id": "whisper_small_en", "kind": "prefetch", "prefetch": "faster_whisper:small.en", "dest": "models/whisper", "version": "1", "tiers": ["low", "mid", "high"], "bytes_hint": "480 MB", "license": "MIT"},
+    {"id": "whisper_medium_en", "kind": "prefetch", "prefetch": "faster_whisper:medium.en", "dest": "models/whisper", "version": "1", "tiers": ["mid", "high"], "bytes_hint": "1.5 GB", "license": "MIT"},
+    {"id": "whisperx_align_en", "kind": "prefetch", "prefetch": "whisperx_align:en", "dest": "models/align", "version": "1", "tiers": ["mid", "high"], "bytes_hint": "360 MB", "license": "BSD-2 (torchaudio WAV2VEC2_ASR_BASE_960H)", "optional": true},
+    {"id": "silero_vad", "kind": "prefetch", "prefetch": "silero", "dest": "models/silero", "version": "5", "bytes_hint": "2 MB (bundled in the pip package)", "license": "MIT"},
+    {"id": "u2net_human_seg", "kind": "prefetch", "prefetch": "hyperframes_remove_background", "dest": "models/u2net", "version": "1", "bytes_hint": "168 MB", "license": "Apache-2.0"},
+    {"id": "ecapa_voice", "kind": "prefetch", "prefetch": "speechbrain:speechbrain/spkrec-ecapa-voxceleb", "dest": "models/ecapa", "version": "1", "bytes_hint": "80 MB", "license": "Apache-2.0", "optional": true},
+    {"id": "deepfilternet3", "kind": "prefetch", "prefetch": "deepfilternet", "dest": "models/deepfilter", "version": "3", "bytes_hint": "8 MB", "license": "MIT/Apache-2.0", "optional": true},
+    {"id": "music_library", "kind": "url", "url": null, "dest": "library/music/music_v1.zip", "unpack": true, "sha256": null, "version": "1", "bytes_hint": "~400 MB", "license": "self-made (ACE-Step 1.5 output, MIT) / CC0", "pending": "vendor builds and hosts the library (PENDING)"},
+    {"id": "loop_library", "kind": "url", "url": null, "dest": "library/loops/loops_v1.zip", "unpack": true, "sha256": null, "version": "1", "bytes_hint": "<600 MB", "license": "self-made", "pending": "vendor renders and hosts (`vbase loops build`) (PENDING)"}
+  ]
+}

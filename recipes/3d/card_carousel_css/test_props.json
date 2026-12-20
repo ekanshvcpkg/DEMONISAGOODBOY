@@ -1,0 +1,5 @@
+[
+  {"heading": "3 tools I use daily", "cards": [{"title": "Notion", "text": "Plans, notes and docs in one place", "icon": "notebook-pen"}, {"title": "Raycast", "text": "Launch anything in two keystrokes", "icon": "zap"}, {"title": "Figma", "text": "Design and prototype together", "icon": "pen-tool"}], "active": 1},
+  {"heading": "Six side hustles that scale", "cards": [{"title": "Newsletter", "text": "Sponsors pay once you pass 5k readers", "icon": "mail"}, {"title": "Templates", "text": "Build once, sell it forever on autopilot", "icon": "layout-template"}, {"title": "Consulting", "text": "Charge for the hour you already know", "icon": "briefcase"}, {"title": "Courses", "text": "Package the thing people ask you about", "icon": "graduation-cap"}, {"title": "Automation agency", "text": "Small businesses pay for saved hours", "icon": "workflow"}, {"title": "Micro SaaS", "text": "One painful problem, one tiny product", "icon": "rocket"}], "active": 4},
+  {"cards": [{"title": "Sleep"}, {"title": "Move"}, {"title": "Eat"}]}
+]

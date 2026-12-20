@@ -1,0 +1,54 @@
+{
+  "id": "aroll.punch_in",
+  "name": "Punch-in",
+  "description": "Cut to a tighter frame on the speaker (scale about the face); a subtle edge vignette sells the move.",
+  "kind": "aroll",
+  "category": "aroll",
+  "purpose": [
+    "hook",
+    "personal_story",
+    "mood",
+    "emotion",
+    "explanation"
+  ],
+  "layouts": [
+    "AROLL_PUNCHIN"
+  ],
+  "duration": [
+    0.6,
+    6.0
+  ],
+  "props": {
+    "type": "object",
+    "properties": {
+      "scale": {
+        "type": "number",
+        "minimum": 1.05,
+        "maximum": 1.35,
+        "default": 1.15
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "scale?",
+  "key_moment_prop": null,
+  "fallback": "aroll.push_in_slow",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": [
+    "punch",
+    "zoom",
+    "emphasis",
+    "cut"
+  ],
+  "source": {
+    "block": "cinematic-zoom (ideas)",
+    "license": "Apache-2.0",
+    "notes": "VBase original; transform applied by the compositor on #aroll-wrap"
+  },
+  "treatment": {
+    "type": "punch"
+  }
+}

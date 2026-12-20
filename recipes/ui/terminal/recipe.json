@@ -1,0 +1,41 @@
+{
+  "id": "ui.terminal",
+  "name": "Terminal",
+  "description": "A generic terminal window: commands type in after the prompt, output prints in quick bursts, and the key line (result / success / number) lands in the accent colour with a glow band. For coding, automation, 'I ran this script', dev tools, AI agents at work.",
+  "kind": "live",
+  "category": "ui",
+  "purpose": ["tool", "app", "proof", "explanation"],
+  "layouts": ["FULL_BROLL", "AROLL_TOP_CARD"],
+  "duration": [2.0, 6.0],
+  "props": {
+    "type": "object",
+    "required": ["lines"],
+    "properties": {
+      "lines": {
+        "type": "array", "minItems": 2, "maxItems": 8,
+        "items": {
+          "type": "object", "required": ["text"],
+          "properties": {
+            "kind": {"enum": ["cmd", "out", "ok", "err"], "default": "out", "description": "cmd = typed after the prompt; ok = ✓ line; err = ✗ line"},
+            "text": {"type": "string", "minLength": 1, "maxLength": 52}
+          },
+          "additionalProperties": false
+        }
+      },
+      "title": {"type": "string", "default": "~/project — zsh", "maxLength": 28},
+      "prompt": {"type": "string", "default": "$", "maxLength": 4},
+      "key_index": {"type": ["integer", "null"], "default": null, "minimum": 0, "maximum": 7, "description": "line that lands in the accent colour (default last)"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the key line lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "lines[{kind:cmd|out|ok|err,text<=52}] 2-8 (req), title?, prompt?, key_index?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ui.ai_answer",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["terminal", "code", "command line", "script", "developer", "automation"],
+  "source": {"block": "code-typing, code-snippet-apple-terminal-pro (motion only)", "license": "Apache-2.0", "notes": "Typing cadence + output burst idea from code-typing; VBase original generic terminal chrome (no OS look-alike traffic lights)."}
+}

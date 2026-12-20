@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  VBase scene loop: obj3d.extruded_shapes
+  group=obj3d  rendered length = duration + 1 s = 9 s (the extra second is the seam crossfade)
+  Self-made (VBase) three.js: bevelled extruded primitives (ring, triangle, plus, rounded square, sphere) in matte/satin greys, floating and rocking on integer-harmonic sines (exactly periodic), soft key + rim light.
+  Greyscale luminance art: recoloured at edit time by a gradient map (black > dark tone > accent > near-white).
+  Deterministic: everything is a pure function of timeline time (hf-seek); seeded hashes only.
+-->
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000}#root canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}</style><style>/* value gain so highlights reach the gradient map's accent/near-white stops */ #root{filter:brightness(1.2)}</style>
+</head><body>
+<div id="root" data-composition-id="loop" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+<canvas id="gl" width="1080" height="1920"></canvas>
+
+</div>
+<script type="module">
+import * as THREE from "./assets/vendor/three.module.js";
+const P=8, W=1080, H=1920, TAU=Math.PI*2;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById("gl"),antialias:true,alpha:false,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(W,H,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping;
+// studio environment: dark room + emissive strips -> PMREM (three's RoomEnvironment addon is not vendored)
+function makeEnv(strips){
+  const es = new THREE.Scene();
+  es.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20), new THREE.MeshBasicMaterial({color:0x030303, side:THREE.BackSide})));
+  for (const s of strips){ const m = new THREE.Mesh(new THREE.PlaneGeometry(s.w,s.h), new THREE.MeshBasicMaterial({color:new THREE.Color(s.i,s.i,s.i), side:THREE.DoubleSide})); m.position.set(...s.p); m.lookAt(0,0,0); es.add(m); }
+  const pm = new THREE.PMREMGenerator(renderer); const rt = pm.fromScene(es, 0.02); pm.dispose(); return rt.texture;
+}
+function glowTexture(){
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  const r = g.createRadialGradient(128,128,0,128,128,128); r.addColorStop(0,"rgba(255,255,255,1)"); r.addColorStop(0.25,"rgba(255,255,255,.35)"); r.addColorStop(1,"rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0,0,256,256); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+}
+async function setup(){
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x020202);
+  scene.environment = makeEnv([{w:6,h:2,i:1.8,p:[-5,5,5]},{w:2,h:6,i:1.2,p:[6,2,-2]}]);
+  const camera = new THREE.PerspectiveCamera(32, W/H, 0.1, 100);
+  camera.position.set(0, 0, 23); camera.lookAt(0,0.9,0);
+  const ext = {depth:0.5, bevelEnabled:true, bevelThickness:0.12, bevelSize:0.1, bevelSegments:6, curveSegments:48};
+  const shapes = [];
+  { const s = new THREE.Shape(); s.absarc(0,0,1.1,0,TAU,false); const h = new THREE.Path(); h.absarc(0,0,0.62,0,TAU,true); s.holes.push(h); shapes.push(new THREE.ExtrudeGeometry(s, ext)); }
+  { const s = new THREE.Shape(); for (let i=0;i<3;i++){ const an = Math.PI/2 + i*TAU/3; i?s.lineTo(Math.cos(an)*1.2,Math.sin(an)*1.2):s.moveTo(Math.cos(an)*1.2,Math.sin(an)*1.2);} s.closePath(); shapes.push(new THREE.ExtrudeGeometry(s, ext)); }
+  { const s = new THREE.Shape(); const a=0.32,b=1.0; [[-a,-b],[a,-b],[a,-a],[b,-a],[b,a],[a,a],[a,b],[-a,b],[-a,a],[-b,a],[-b,-a],[-a,-a]].forEach(([x,y],i)=> i?s.lineTo(x,y):s.moveTo(x,y)); s.closePath(); shapes.push(new THREE.ExtrudeGeometry(s, ext)); }
+  { const s = new THREE.Shape(); const w=0.9,r=0.3; s.moveTo(-w+r,-w); s.lineTo(w-r,-w); s.quadraticCurveTo(w,-w,w,-w+r); s.lineTo(w,w-r); s.quadraticCurveTo(w,w,w-r,w); s.lineTo(-w+r,w); s.quadraticCurveTo(-w,w,-w,w-r); s.lineTo(-w,-w+r); s.quadraticCurveTo(-w,-w,-w+r,-w); shapes.push(new THREE.ExtrudeGeometry(s, ext)); }
+  shapes.push(new THREE.SphereGeometry(0.85, 64, 32));
+  shapes.forEach(g => g.center());
+  const rnd = mulberry32(13);
+  const place = [[-1.6,1.8,-1],[1.8,0.9,-2.5],[-0.2,-1.0,0.8],[1.5,-3.0,-0.5],[-1.9,-3.4,-2.2]];
+  const objs = [];
+  shapes.forEach((g,i) => {
+    const v = [0.42, 0.18, 0.55, 0.3, 0.36][i];
+    const m = new THREE.MeshStandardMaterial({color:new THREE.Color(v,v,v), roughness:0.42, metalness:0.15, envMapIntensity:0.7});
+    const o = new THREE.Mesh(g, m); scene.add(o);
+    const [x,y,z] = place[i];
+    objs.push({o, x, y, z, ph:rnd()*TAU, k:1+Math.floor(rnd()*2), r0:[rnd()*0.8-0.4, rnd()*1.2-0.6, rnd()*0.6]});
+  });
+  const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-5, 7, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.4); rim.position.set(5, 2, -6); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.05));
+  return function renderAt(t){
+    const a = TAU*t/P;
+    for (const q of objs){
+      q.o.position.set(q.x + 0.1*Math.cos(a+q.ph), q.y + 0.25*Math.sin(a*q.k+q.ph), q.z);
+      q.o.rotation.set(q.r0[0] + 0.35*Math.sin(a+q.ph), q.r0[1] + 0.6*Math.sin(a*q.k+q.ph*1.7), q.r0[2] + 0.15*Math.cos(a+q.ph));
+    }
+    renderer.render(scene, camera);
+  };
+
+  // body returns function renderAt(t)
+}
+window.__hf=window.__hf||{}; window.__hf.buildReady=window.__hf.buildReady||{};
+const ready=setup().then(renderAt=>{
+  window.__vbRender=renderAt;
+  window.addEventListener("hf-seek",e=>renderAt(e.detail.time));
+  renderAt(0);
+  const __tl=gsap.timeline({paused:true}); __tl.to({v:0},{v:1,duration:9,ease:"none"},0); window.__timelines=window.__timelines||{}; window.__timelines["loop"]=__tl;
+});
+window.__hf.buildReady.loop=ready;
+ready.catch(e=>console.error(String(e)));
+</script>
+</body></html>

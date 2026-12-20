@@ -1,0 +1,21 @@
+{
+  "_doc": "Purpose -> allowed layouts, first is the default (§12.2). SPLIT only when the description or reference asks for it.",
+  "purpose_aliases": {"chapter": "list_item", "number": "stat", "emotion": "mood", "tool": "product", "app": "product",
+                       "quote": "proof", "news": "proof", "concept": "explanation"},
+  "allowed": {
+    "hook":           ["AROLL_TEXT_BEHIND", "AROLL_FULL", "AROLL_PUNCHIN"],
+    "list_item":      ["FULL_GRAPHIC"],
+    "stat":           ["FULL_GRAPHIC", "AROLL_TOP_CARD"],
+    "place":          ["FULL_BROLL"],
+    "mood":           ["FULL_BROLL", "AROLL_PUNCHIN"],
+    "product":        ["FULL_BROLL", "AROLL_TOP_CARD"],
+    "proof":          ["FULL_BROLL"],
+    "explanation":    ["FULL_GRAPHIC", "FULL_BROLL", "AROLL_TEXT_BEHIND"],
+    "personal_story": ["AROLL_FULL", "AROLL_PUNCHIN"],
+    "cta":            ["AROLL_FULL"]
+  },
+  "face_required": ["hook", "cta"],
+  "cutaway_layouts": ["FULL_BROLL", "FULL_GRAPHIC", "BROLL_WITH_VOICE_CAPTIONS", "AROLL_TOP_CARD", "AROLL_PUNCHIN", "AROLL_TEXT_BEHIND"],
+  "full_cover_layouts": ["FULL_BROLL", "FULL_GRAPHIC", "BROLL_WITH_VOICE_CAPTIONS"],
+  "matte_layouts": ["AROLL_TEXT_BEHIND"]
+}

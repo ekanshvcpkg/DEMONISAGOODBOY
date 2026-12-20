@@ -1,0 +1,30 @@
+{
+  "id": "diag.checklist",
+  "name": "Checklist",
+  "description": "A glass checklist card: 2-6 items tick off one by one with hand-drawn check marks and a live 'n/N' counter; the last tick lands in the accent on the spoken word. Use for steps done, requirements, 'you need these'.",
+  "kind": "live",
+  "category": "diag",
+  "purpose": ["explanation", "concept", "list"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.6, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["items"],
+    "properties": {
+      "items": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string", "maxLength": 34}},
+      "title": {"type": "string", "default": "", "maxLength": 28},
+      "kicker": {"type": "string", "default": "", "maxLength": 18},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the last item ticks"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "items [str<=34] 2-6 (req), title?, kicker?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "diag.icon_row",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["checklist", "steps", "requirements", "todo", "list"],
+  "source": {"block": "mk-specs-list, hw-scribble-transition (stroke draw)", "license": "Apache-2.0", "notes": "VBase original markup; staggered list cascade from mk-specs-list, stroke-dash check draw technique from hw-* blocks"}
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ui.search_bar",
+  "name": "Search bar",
+  "description": "A generic search box: the query types in, 3-5 suggestion rows drop in underneath (typed prefix bold), then a selection bar steps down and locks onto the key suggestion in the accent colour. For 'people are searching for...', 'I googled...', trends, questions people ask. Unbranded.",
+  "kind": "live",
+  "category": "ui",
+  "purpose": ["tool", "app", "explanation", "news"],
+  "layouts": ["FULL_BROLL", "AROLL_TOP_CARD"],
+  "duration": [2.0, 5.5],
+  "props": {
+    "type": "object",
+    "required": ["query", "suggestions"],
+    "properties": {
+      "query": {"type": "string", "minLength": 1, "maxLength": 48},
+      "suggestions": {"type": "array", "minItems": 3, "maxItems": 5, "items": {"type": "string", "minLength": 1, "maxLength": 44}},
+      "key_index": {"type": ["integer", "null"], "default": null, "minimum": 0, "maximum": 4, "description": "suggestion the selection locks onto (default first)"},
+      "placeholder": {"type": "string", "default": "Search", "maxLength": 24},
+      "trending": {"type": "boolean", "default": false, "description": "first row gets a trending icon"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the key suggestion is selected"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "query<=48 (req), suggestions[3-5 str<=44] (req), key_index?, placeholder?, trending?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ui.ai_answer",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["search", "query", "trend", "google", "question", "autocomplete"],
+  "source": {"block": null, "license": "MIT", "notes": "VBase original; typing rhythm shared with ui.ai_answer (adapted from ai-chat-reveal key-gap idea)."}
+}

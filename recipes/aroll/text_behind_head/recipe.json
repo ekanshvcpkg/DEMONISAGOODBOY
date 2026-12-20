@@ -1,0 +1,51 @@
+{
+  "id": "aroll.text_behind_head",
+  "name": "Text behind head",
+  "description": "A huge word sits behind the speaker's head (person matte on top) with a slow push; the word comes from the beat's behind_head emphasis.",
+  "kind": "aroll",
+  "category": "aroll",
+  "purpose": [
+    "hook",
+    "explanation"
+  ],
+  "layouts": [
+    "AROLL_TEXT_BEHIND"
+  ],
+  "duration": [
+    1.0,
+    5.0
+  ],
+  "props": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 1.1,
+        "default": 1.06
+      }
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "to?",
+  "key_moment_prop": null,
+  "fallback": "aroll.push_in_slow",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": [
+    "behind",
+    "depth",
+    "hook",
+    "3d"
+  ],
+  "source": {
+    "block": "camera-3d-captions (method)",
+    "license": "Apache-2.0",
+    "notes": "matte via hyperframes remove-background; word placement by the compositor"
+  },
+  "treatment": {
+    "type": "push"
+  }
+}

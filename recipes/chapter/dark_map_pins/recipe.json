@@ -1,0 +1,44 @@
+{
+  "id": "chapter.dark_map_pins",
+  "name": "Dark map pins",
+  "description": "Recurring chapter map: every list item is a city pin on a dark dot-matrix map joined by a faint route. Each return, the camera leans to the next pin, its route leg draws in the accent and the pin pops with its label.",
+  "kind": "live",
+  "category": "chapter",
+  "purpose": ["list_item", "chapter"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.2, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["items", "active"],
+    "properties": {
+      "items": {
+        "type": "array", "minItems": 2, "maxItems": 7,
+        "description": "The full list, in order. Each item: a known city name ('Dubai') or {label, city} or {label, lat, lon}",
+        "items": {
+          "anyOf": [
+            {"type": "string", "minLength": 1, "maxLength": 24},
+            {"type": "object", "required": ["label"], "properties": {
+              "label": {"type": "string", "minLength": 1, "maxLength": 24},
+              "city": {"type": "string", "maxLength": 40},
+              "lat": {"type": "number", "minimum": -85, "maximum": 85},
+              "lon": {"type": "number", "minimum": -180, "maximum": 180}
+            }, "additionalProperties": false}
+          ]
+        }
+      },
+      "active": {"type": "integer", "minimum": 1, "maximum": 7, "description": "1-based index of the item being introduced now"},
+      "title": {"type": "string", "default": "", "maxLength": 28, "description": "Small caps kicker, e.g. 'where the jobs are'"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the active pin drops"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "items [city str<=24 | {label, city?|lat+lon?}] (2-7, full list, req), active int 1-based (req), title? str<=28, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "chapter.red_room_cards",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["chapter", "list", "map", "cities", "pins", "travel", "countries"],
+  "source": {"block": "world-map", "license": "Apache-2.0", "notes": "Idea from world-map (d3 + topojson); VBase builds static SVG at build time (dot-matrix land via scanline fill, Natural Earth via world-atlas, ISC) with its own pins, route and camera."}
+}

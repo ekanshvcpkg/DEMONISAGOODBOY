@@ -1,0 +1,42 @@
+{
+  "id": "diag.icon_row",
+  "name": "Icon row",
+  "description": "2-5 Lucide icons on glass tiles with short labels pop in one by one; on the spoken word the active one lights up in the accent while the rest step back. Use for lists of tools, habits, options, ingredients.",
+  "kind": "live",
+  "category": "diag",
+  "purpose": ["explanation", "concept", "list"],
+  "layouts": ["FULL_GRAPHIC"],
+  "duration": [1.4, 4.5],
+  "props": {
+    "type": "object",
+    "required": ["items"],
+    "properties": {
+      "items": {
+        "type": "array", "minItems": 2, "maxItems": 5,
+        "items": {
+          "type": "object",
+          "required": ["icon", "label"],
+          "properties": {
+            "icon": {"type": "string", "maxLength": 40, "description": "Lucide icon name (rocket, brain, clock, book-open...) or a plain word (money, ai, time); unknown -> sparkles"},
+            "label": {"type": "string", "maxLength": 16}
+          },
+          "additionalProperties": false
+        }
+      },
+      "title": {"type": "string", "default": "", "maxLength": 32},
+      "kicker": {"type": "string", "default": "", "maxLength": 24},
+      "active": {"type": ["integer", "null"], "default": null, "minimum": -1, "maximum": 4, "description": "index that lights up; null = last; -1 = none"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the active icon lights up"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "items [{icon lucide-name|word, label<=16}] 2-5 (req), title?, kicker?, active? index, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "diag.checklist",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["icons", "list", "tools", "options", "concept"],
+  "source": {"block": "icon-swap (idea), mk-specs-list", "license": "Apache-2.0", "notes": "VBase original markup; icons are Lucide (ISC) inlined at build time from assets/icons/lucide"}
+}

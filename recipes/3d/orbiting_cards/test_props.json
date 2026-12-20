@@ -1,0 +1,5 @@
+[
+  {"center": "AI", "center_icon": "sparkles", "cards": [{"title": "Writing", "icon": "pen-line"}, {"title": "Research", "icon": "search"}, {"title": "Coding", "icon": "code"}, {"title": "Design", "icon": "palette"}]},
+  {"center": "COMPOUNDING", "center_icon": "trending-up", "cards": [{"title": "Index funds", "icon": "landmark"}, {"title": "Emergency savings", "icon": "piggy-bank"}, {"title": "Side income", "icon": "wallet"}, {"title": "Skills that stack", "icon": "layers"}, {"title": "Health habits", "icon": "heart-pulse"}, {"title": "Your network", "icon": "users"}]},
+  {"center": "YOU", "cards": [{"title": "Sleep"}, {"title": "Food"}, {"title": "Focus"}]}
+]

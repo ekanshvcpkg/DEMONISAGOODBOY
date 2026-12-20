@@ -1,0 +1,30 @@
+{
+  "id": "cta.qr_card",
+  "name": "QR lead-magnet card",
+  "description": "Lead-magnet CTA card in the lower area (y ~1080-1450): a real, scannable QR (dark on light, built at build time) revealed by an accent scan line, corner brackets snap in, plus kicker, title and the short URL. Transparent root, the speaker stays visible above.",
+  "kind": "live",
+  "category": "cta",
+  "purpose": ["cta"],
+  "layouts": ["AROLL_FULL"],
+  "duration": [2.0, 6.0],
+  "props": {
+    "type": "object",
+    "required": ["title", "url"],
+    "properties": {
+      "title": {"type": "string", "maxLength": 40, "description": "What they get, e.g. 'My 30-day savings plan'"},
+      "url": {"type": "string", "maxLength": 32, "description": "Short URL shown and encoded, e.g. 'maya.link/plan'"},
+      "kicker": {"type": "string", "default": "Free guide", "maxLength": 20, "description": "Small label above the title"},
+      "qr_text": {"type": "string", "default": "", "maxLength": 100, "description": "Full text to encode if different from url (https:// is added to url otherwise)"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "title (req, <=40), url (req, <=32 short link), kicker? <=20, qr_text? full URL",
+  "key_moment_prop": null,
+  "fallback": "cta.comment_card",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["cta", "qr", "lead magnet", "link", "download"],
+  "source": {"block": "logo-outro, mk-callout-highlight (ideas only)", "license": "Apache-2.0", "notes": "VBase original; QR from recipes/ui/_qr.mjs (VBase encoder). Scan-line reveal is a house move."}
+}

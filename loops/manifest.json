@@ -1,0 +1,1109 @@
+{
+  "version": 1,
+  "base_url": null,
+  "loops": [
+    {
+      "id": "mood.dark_room_godrays",
+      "group": "mood",
+      "source": "sources/mood/dark_room_godrays.html",
+      "made_from": "godrays (catalog WebGPU shader) + canvas dust",
+      "gpu": "webgpu",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "dark",
+        "dramatic",
+        "room"
+      ],
+      "brightness": 0.111,
+      "motion_energy": 0.025,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "mood.dark_room_godrays.mp4",
+      "sha256": "9ea7c53237e12cf349dcc6f3c96796961a045875ce65f02864bba43dd780945d",
+      "bytes": 1365957,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "mood.red_haze",
+      "group": "mood",
+      "source": "sources/mood/red_haze.html",
+      "made_from": "fractal-noise (technique) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "tense",
+        "warm",
+        "haze"
+      ],
+      "brightness": 0.12,
+      "motion_energy": 0.084,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "mood.red_haze.mp4",
+      "sha256": "3acc277bb9a29b657004d32cfcf1253217f8dcd45b0742268c6063a6fc1cf164",
+      "bytes": 1833687,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "mood.dust_particles",
+      "group": "mood",
+      "source": "sources/mood/dust_particles.html",
+      "made_from": "canvas particles",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "calm",
+        "dark",
+        "atmosphere"
+      ],
+      "brightness": 0.016,
+      "motion_energy": 0.037,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "mood.dust_particles.mp4",
+      "sha256": "e1a856c9d26232a1c69957c613448662e0bfab85a68e9c40e3284d9bb1d52d0b",
+      "bytes": 981587,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "mood.window_light_sweep",
+      "group": "mood",
+      "source": "sources/mood/window_light_sweep.html",
+      "made_from": "light-edge (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "calm",
+        "morning",
+        "hope"
+      ],
+      "brightness": 0.146,
+      "motion_energy": 0.054,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "mood.window_light_sweep.mp4",
+      "sha256": "d0b9fa068fa0a38d035ed57cae6c8dedfaa6f42abda1c8fc212893e873d0c6a8",
+      "bytes": 1334067,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "mood.rain_on_glass",
+      "group": "mood",
+      "source": "sources/mood/rain_on_glass.html",
+      "made_from": "water (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "sad",
+        "night",
+        "reflective"
+      ],
+      "brightness": 0.042,
+      "motion_energy": 0.045,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "mood.rain_on_glass.mp4",
+      "sha256": "287dcf9df497bf9d158bd6da664660b0a5e4dd2c6feb04b180dc7048bdac4cdc",
+      "bytes": 1945162,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "mood.smoke_drift",
+      "group": "mood",
+      "source": "sources/mood/smoke_drift.html",
+      "made_from": "fractal-noise (technique) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "mystery",
+        "dark",
+        "slow"
+      ],
+      "brightness": 0.058,
+      "motion_energy": 0.088,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "mood.smoke_drift.mp4",
+      "sha256": "ed8d2bf825d879f62ea338856b4a61bd9b3590a66b36d813b5c71e891c9c1ed0",
+      "bytes": 1627985,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "mood.spotlight_stage",
+      "group": "mood",
+      "source": "sources/mood/spotlight_stage.html",
+      "made_from": "godrays (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "drama",
+        "focus",
+        "reveal"
+      ],
+      "brightness": 0.089,
+      "motion_energy": 0.025,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "mood.spotlight_stage.mp4",
+      "sha256": "dca4edad4faebdb7318e240a0398b1804efed8c001be01462affdb4cb1608a53",
+      "bytes": 1483890,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "mood.candle_flicker",
+      "group": "mood",
+      "source": "sources/mood/candle_flicker.html",
+      "made_from": "own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "intimate",
+        "warm",
+        "story"
+      ],
+      "brightness": 0.09,
+      "motion_energy": 0.018,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "mood.candle_flicker.mp4",
+      "sha256": "df33615d32eac61e87906a7068d6485b3899ab47bd1b088e46bda7783c5207a2",
+      "bytes": 1069836,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "energy.nebula_drift",
+      "group": "energy",
+      "source": "sources/energy/nebula_drift.html",
+      "made_from": "nebula (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "space",
+        "wonder",
+        "big"
+      ],
+      "brightness": 0.103,
+      "motion_energy": 0.074,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "energy.nebula_drift.mp4",
+      "sha256": "36ba982630d9123c323ce7224e042157bb4a01205023530f62b063f00f2c8fc8",
+      "bytes": 2428586,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "energy.starfield_push",
+      "group": "energy",
+      "source": "sources/energy/starfield_push.html",
+      "made_from": "starfield (adapted) -> canvas 2D",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "speed",
+        "future",
+        "space"
+      ],
+      "brightness": 0.019,
+      "motion_energy": 0.078,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "energy.starfield_push.mp4",
+      "sha256": "7598fca03e0987348aed222e89eac708261977d3cb48422d5faff383582a9bf2",
+      "bytes": 3478104,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "energy.aurora_wash",
+      "group": "energy",
+      "source": "sources/energy/aurora_wash.html",
+      "made_from": "aurora (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "calm",
+        "wonder",
+        "color"
+      ],
+      "brightness": 0.089,
+      "motion_energy": 0.077,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "energy.aurora_wash.mp4",
+      "sha256": "11ca77e05f7a9a537ee28f30bc18f5d056883baff93489e3d6a0194328882892",
+      "bytes": 1534020,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "energy.plasma_glow",
+      "group": "energy",
+      "source": "sources/energy/plasma_glow.html",
+      "made_from": "plasma (catalog WebGPU shader)",
+      "gpu": "webgpu",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "energy",
+        "tech",
+        "vibrant"
+      ],
+      "brightness": 0.298,
+      "motion_energy": 0.02,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "energy.plasma_glow.mp4",
+      "sha256": "9c66efc66d3d06d469f0ad881b5fbdeea09f1eecc6123a2b57455c9eff8f9538",
+      "bytes": 958546,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "energy.ripples",
+      "group": "energy",
+      "source": "sources/energy/ripples.html",
+      "made_from": "ripples (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "calm",
+        "impact",
+        "water"
+      ],
+      "brightness": 0.137,
+      "motion_energy": 0.15,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "energy.ripples.mp4",
+      "sha256": "854c042be84e8b130384bb5330f8fcf27e511a072cdcd6fc3052100963c40f07",
+      "bytes": 3497949,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "energy.flowing_gradient",
+      "group": "energy",
+      "source": "sources/energy/flowing_gradient.html",
+      "made_from": "flowing-gradient (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "neutral",
+        "smooth",
+        "background"
+      ],
+      "brightness": 0.231,
+      "motion_energy": 0.087,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "energy.flowing_gradient.mp4",
+      "sha256": "528eff9deeb3d03ad81131bca22e0639e2472026695f97aa759db6b88fb4899d",
+      "bytes": 1382772,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "energy.worley_cells",
+      "group": "energy",
+      "source": "sources/energy/worley_cells.html",
+      "made_from": "worley-noise (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "organic",
+        "science",
+        "texture"
+      ],
+      "brightness": 0.047,
+      "motion_energy": 0.29,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "energy.worley_cells.mp4",
+      "sha256": "40239130d1977d7fafa054c01c68de29e9d1a38ba4dcd20b0e385333135de57d",
+      "bytes": 2341546,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "energy.swirl_vortex",
+      "group": "energy",
+      "source": "sources/energy/swirl_vortex.html",
+      "made_from": "swirl-vortex (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "chaos",
+        "energy",
+        "pull"
+      ],
+      "brightness": 0.109,
+      "motion_energy": 0.096,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "energy.swirl_vortex.mp4",
+      "sha256": "a1e6a13bd390eb5a4c3bd49a9963ccbccd9288c3205d6d87e7781916b9da8e80",
+      "bytes": 2118550,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "energy.sine_waves",
+      "group": "energy",
+      "source": "sources/energy/sine_waves.html",
+      "made_from": "sine-wave (look) -> canvas 2D",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "sound",
+        "rhythm",
+        "calm"
+      ],
+      "brightness": 0.008,
+      "motion_energy": 0.088,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "energy.sine_waves.mp4",
+      "sha256": "d314db398684a0e17b40e71c8e59aa73bb40d6c463add6cc8dbd30b5d3cb5207",
+      "bytes": 2748269,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "tech.node_network_drift",
+      "group": "tech",
+      "source": "sources/tech/node_network_drift.html",
+      "made_from": "constellation-hub concept -> canvas 2D",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "ai",
+        "network",
+        "connected"
+      ],
+      "brightness": 0.008,
+      "motion_energy": 0.085,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "tech.node_network_drift.mp4",
+      "sha256": "3651374c94f3eeb5662670eead924ccc294cfbd8a31e8d1ed555c9015ac5bc43",
+      "bytes": 2836288,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "tech.grid_tunnel",
+      "group": "tech",
+      "source": "sources/tech/grid_tunnel.html",
+      "made_from": "gallery-tunnel (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "tech",
+        "speed",
+        "future"
+      ],
+      "brightness": 0.037,
+      "motion_energy": 0.169,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "tech.grid_tunnel.mp4",
+      "sha256": "95445063222072befbcacee902b5da61577eabad1e7fc6afbd6ff4a6bd458ef4",
+      "bytes": 2141492,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "tech.code_rain",
+      "group": "tech",
+      "source": "sources/tech/code_rain.html",
+      "made_from": "canvas glyphs",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "code",
+        "hacker",
+        "data"
+      ],
+      "brightness": 0.006,
+      "motion_energy": 0.054,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "tech.code_rain.mp4",
+      "sha256": "cfd56e28e3a9edec8328ffc2918e4100f28cec97b22c8b455fc32cdd4e9fecf5",
+      "bytes": 2656002,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "tech.hologram_scan",
+      "group": "tech",
+      "source": "sources/tech/hologram_scan.html",
+      "made_from": "hologram (look) -> three.js",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "tech",
+        "scan",
+        "ai"
+      ],
+      "brightness": 0.027,
+      "motion_energy": 0.073,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "tech.hologram_scan.mp4",
+      "sha256": "6b5f250265790c3122b2e83403f56911219096f33759d3ca95e27da7f3332d0a",
+      "bytes": 8544984,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "tech.oscilloscope_trace",
+      "group": "tech",
+      "source": "sources/tech/oscilloscope_trace.html",
+      "made_from": "oscilloscope-trace (look) -> canvas 2D",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "signal",
+        "data",
+        "pulse"
+      ],
+      "brightness": 0.009,
+      "motion_energy": 0.074,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "tech.oscilloscope_trace.mp4",
+      "sha256": "c2ea2e35ddafff73eaf4f0f834e9c33d0749427f98b3cca2f433a79de4642448",
+      "bytes": 1576621,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "tech.data_bars_field",
+      "group": "tech",
+      "source": "sources/tech/data_bars_field.html",
+      "made_from": "three.js instanced bars",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "data",
+        "finance",
+        "growth"
+      ],
+      "brightness": 0.05,
+      "motion_energy": 0.291,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "tech.data_bars_field.mp4",
+      "sha256": "6a3d9c149cd37d116bacad257daf55d8b14ea4c85018b6496a9924112f6be559",
+      "bytes": 2292637,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "tech.circuit_paths",
+      "group": "tech",
+      "source": "sources/tech/circuit_paths.html",
+      "made_from": "canvas 2D paths",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "electronics",
+        "tech",
+        "flow"
+      ],
+      "brightness": 0.012,
+      "motion_energy": 0.028,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "tech.circuit_paths.mp4",
+      "sha256": "b763e50bf073925a9ba25a848851e35206031e218fecfd32496c4b0317044778",
+      "bytes": 971674,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "tech.pixel_grid_wave",
+      "group": "tech",
+      "source": "sources/tech/pixel_grid_wave.html",
+      "made_from": "halftone-field (look) -> canvas 2D",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "digital",
+        "retro",
+        "tech"
+      ],
+      "brightness": 0.02,
+      "motion_energy": 0.048,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "tech.pixel_grid_wave.mp4",
+      "sha256": "f81b1d77b4212a96678685079500543c9bc2f5f5c279ff501a244c656980493c",
+      "bytes": 4850363,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "place.night_city_grid",
+      "group": "place",
+      "source": "sources/place/night_city_grid.html",
+      "made_from": "own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "city",
+        "night",
+        "jobs"
+      ],
+      "brightness": 0.075,
+      "motion_energy": 0.189,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "place.night_city_grid.mp4",
+      "sha256": "9878e40ec59769fe348267cbb672017ffd2b0d3874c73333ab738b2d5e04d409",
+      "bytes": 3640854,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "place.globe_spin",
+      "group": "place",
+      "source": "sources/place/globe_spin.html",
+      "made_from": "three.js dot globe + world-atlas land mask",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "world",
+        "global",
+        "travel"
+      ],
+      "brightness": 0.039,
+      "motion_energy": 0.12,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "place.globe_spin.mp4",
+      "sha256": "03f9dbc2adf858f9f0a0b15f90bfdcba75bc0985ff5de5fc5a6b8cd1c8ec4e61",
+      "bytes": 4206912,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "place.highway_lights",
+      "group": "place",
+      "source": "sources/place/highway_lights.html",
+      "made_from": "own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "commute",
+        "speed",
+        "city"
+      ],
+      "brightness": 0.101,
+      "motion_energy": 0.137,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "place.highway_lights.mp4",
+      "sha256": "9f59a70a6e7bdc7f07183d1f8e8a4567fdfd6443e618a268df5c5cab23b206b1",
+      "bytes": 1491548,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "place.skyline_parallax",
+      "group": "place",
+      "source": "sources/place/skyline_parallax.html",
+      "made_from": "canvas 2D skyline",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "city",
+        "skyline",
+        "ambition"
+      ],
+      "brightness": 0.034,
+      "motion_energy": 0.056,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "place.skyline_parallax.mp4",
+      "sha256": "a420bf503acb94d0acc33b73116fa020625e7cf6d254e508d27f0c6ccfbc25ce",
+      "bytes": 1409874,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "place.map_scan",
+      "group": "place",
+      "source": "sources/place/map_scan.html",
+      "made_from": "world-map (look) -> canvas 2D + world-atlas land mask",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "world",
+        "search",
+        "places"
+      ],
+      "brightness": 0.014,
+      "motion_energy": 0.061,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "place.map_scan.mp4",
+      "sha256": "141376735efab5d292e672b601afe99b3f1db222a4898f8985bb6d1cd5d11cd5",
+      "bytes": 2359503,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "place.flight_paths",
+      "group": "place",
+      "source": "sources/place/flight_paths.html",
+      "made_from": "nyc-paris-flight (look) -> canvas 2D + world-atlas land mask",
+      "gpu": "none",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "travel",
+        "flights",
+        "migration"
+      ],
+      "brightness": 0.012,
+      "motion_energy": 0.005,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "place.flight_paths.mp4",
+      "sha256": "96bce26a2c627ba5782817993552e5b7696140b4628b8dd861981f45cae3a47f",
+      "bytes": 1800811,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "obj3d.falling_blocks",
+      "group": "obj3d",
+      "source": "sources/obj3d/falling_blocks.html",
+      "made_from": "three.js + Rapier (baked)",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "build",
+        "stack",
+        "chaos"
+      ],
+      "brightness": 0.032,
+      "motion_energy": 0.217,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "obj3d.falling_blocks.mp4",
+      "sha256": "8a08f6094f189d0dcc1a4df3858c8ed21828a7ef5863602bb6094b251ea3d07e",
+      "bytes": 1310168,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "obj3d.rotating_monolith",
+      "group": "obj3d",
+      "source": "sources/obj3d/rotating_monolith.html",
+      "made_from": "three.js",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "mystery",
+        "power",
+        "focus"
+      ],
+      "brightness": 0.037,
+      "motion_energy": 0.046,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "obj3d.rotating_monolith.mp4",
+      "sha256": "2f2bf3f103c216752efd06cbef801097fe5595e91cf9c15b41bc787affad1f76",
+      "bytes": 445562,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "obj3d.floating_cards",
+      "group": "obj3d",
+      "source": "sources/obj3d/floating_cards.html",
+      "made_from": "three.js",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "options",
+        "ideas",
+        "choices"
+      ],
+      "brightness": 0.11,
+      "motion_energy": 0.057,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "obj3d.floating_cards.mp4",
+      "sha256": "1309dc6c57b7516f15cb71fd05c5388e171b0c6267207a9ae16024454827f534",
+      "bytes": 681169,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "obj3d.extruded_shapes",
+      "group": "obj3d",
+      "source": "sources/obj3d/extruded_shapes.html",
+      "made_from": "three.js",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "abstract",
+        "design",
+        "modern"
+      ],
+      "brightness": 0.056,
+      "motion_energy": 0.105,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "obj3d.extruded_shapes.mp4",
+      "sha256": "9dcc3d0e0f4a546e73d7b76b4763367ca5727d0d4bb4a6d302acda323627d47b",
+      "bytes": 973297,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "obj3d.orbit_rings",
+      "group": "obj3d",
+      "source": "sources/obj3d/orbit_rings.html",
+      "made_from": "three.js",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "system",
+        "orbit",
+        "balance"
+      ],
+      "brightness": 0.026,
+      "motion_energy": 0.198,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "obj3d.orbit_rings.mp4",
+      "sha256": "51b76b0f2d658beacb659b97107d4e0bd16f48d0e2f9ff917c5c85eb52daf091",
+      "bytes": 1576207,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "obj3d.crystal_field",
+      "group": "obj3d",
+      "source": "sources/obj3d/crystal_field.html",
+      "made_from": "three.js (replaces WebGPU prism)",
+      "gpu": "webgl",
+      "duration": 8.0,
+      "alpha": false,
+      "moods": [
+        "value",
+        "rare",
+        "premium"
+      ],
+      "brightness": 0.017,
+      "motion_energy": 0.072,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "obj3d.crystal_field.mp4",
+      "sha256": "f7144caf626e34f58eb23db7ff5a3825d26c148da696db8c7961ef33cab0be30",
+      "bytes": 719248,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "overlay.light_leak_warm",
+      "group": "overlay",
+      "source": "sources/overlay/light_leak_warm.html",
+      "made_from": "light-leak / organic-light-leak-overlay (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 6.0,
+      "alpha": true,
+      "moods": [
+        "warm",
+        "transition"
+      ],
+      "brightness": 0.379,
+      "motion_energy": 0.695,
+      "text_safe": [
+        0,
+        0,
+        1,
+        0.34
+      ],
+      "file": "overlay.light_leak_warm.webm",
+      "sha256": "09c47b023bb0b8755f6597a78dd09c8c74e70ca0b6c44eef1ec9c2435f0e18ea",
+      "bytes": 2489244,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "overlay.lens_flare_sweep",
+      "group": "overlay",
+      "source": "sources/overlay/lens_flare_sweep.html",
+      "made_from": "lens-flare (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 6.0,
+      "alpha": true,
+      "moods": [
+        "reveal",
+        "transition"
+      ],
+      "brightness": 0.276,
+      "motion_energy": 0.88,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "overlay.lens_flare_sweep.webm",
+      "sha256": "caee603851a862367c1b692b34f80528a59a435a6362d41ca4945570103144d5",
+      "bytes": 2612104,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "overlay.film_dust",
+      "group": "overlay",
+      "source": "sources/overlay/film_dust.html",
+      "made_from": "canvas dust",
+      "gpu": "none",
+      "duration": 6.0,
+      "alpha": true,
+      "moods": [
+        "texture",
+        "vintage"
+      ],
+      "brightness": 0.002,
+      "motion_energy": 0.018,
+      "text_safe": [
+        0,
+        0.33,
+        1,
+        0.67
+      ],
+      "file": "overlay.film_dust.webm",
+      "sha256": "522cf8eb42c1a1322a2ddab703039f5fe51d2014246028f0bd6925e238beb83f",
+      "bytes": 57033,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    },
+    {
+      "id": "overlay.light_streak",
+      "group": "overlay",
+      "source": "sources/overlay/light_streak.html",
+      "made_from": "light-edge / vfx-anamorphic-flare (look) -> own WebGL2 shader",
+      "gpu": "webgl",
+      "duration": 6.0,
+      "alpha": true,
+      "moods": [
+        "fast",
+        "transition"
+      ],
+      "brightness": 0.131,
+      "motion_energy": 0.412,
+      "text_safe": [
+        0,
+        0.66,
+        1,
+        1
+      ],
+      "file": "overlay.light_streak.webm",
+      "sha256": "f0eb826fb696af58e3d7eb10c3d4fcdd7481fa9002a5bf731affcab8b3226831",
+      "bytes": 837636,
+      "status": "rendered",
+      "license": "self-made (VBase), adapted from HyperFrames catalog Apache-2.0 where noted"
+    }
+  ]
+}

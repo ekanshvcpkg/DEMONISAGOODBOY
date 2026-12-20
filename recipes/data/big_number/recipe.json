@@ -1,0 +1,31 @@
+{
+  "id": "data.big_number",
+  "name": "Big number",
+  "description": "One huge number with a unit and a short label, e.g. '30 MINS everyday'. The number slams in on the spoken word.",
+  "kind": "live",
+  "category": "data",
+  "purpose": ["stat", "number"],
+  "layouts": ["FULL_GRAPHIC", "AROLL_TOP_CARD"],
+  "duration": [1.2, 4.0],
+  "props": {
+    "type": "object",
+    "required": ["value"],
+    "properties": {
+      "value": {"type": ["number", "string"], "description": "The number as said: 30, 1.5, '1L'"},
+      "unit": {"type": "string", "default": "", "maxLength": 10},
+      "label": {"type": "string", "default": "", "maxLength": 28},
+      "prefix": {"type": "string", "default": "", "maxLength": 3},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the number lands"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "value (num|str, req), unit?, label?, prefix?, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "data.count_up",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": "mood.dust_particles",
+  "tags": ["number", "stat", "money", "time", "big"],
+  "source": {"block": "number-pop-in / mk-progress-stat (ideas only)", "license": "Apache-2.0", "notes": "VBase original markup; motion values from the house study"}
+}

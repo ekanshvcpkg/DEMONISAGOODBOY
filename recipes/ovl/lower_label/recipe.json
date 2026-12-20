@@ -1,0 +1,30 @@
+{
+  "id": "ovl.lower_label",
+  "name": "Lower label",
+  "description": "A left-aligned lower label under the face band and above the platform UI (y ~1290-1462): small kicker with an accent dot, a condensed name/place/fact, and an accent rule that draws on the key word. Transparent root, the speaker stays visible.",
+  "kind": "live",
+  "category": "ovl",
+  "purpose": ["place", "proof", "product", "stat", "explanation", "personal story"],
+  "layouts": ["AROLL_LOWER_LABEL"],
+  "duration": [1.5, 6.0],
+  "props": {
+    "type": "object",
+    "required": ["name"],
+    "properties": {
+      "name": {"type": "string", "maxLength": 34, "description": "The name, place or fact (1-5 words)"},
+      "kicker": {"type": "string", "default": "", "maxLength": 34, "description": "Small label above, e.g. 'Founder, Acme' or 'Lisbon, Portugal'"},
+      "icon": {"type": "string", "default": "", "maxLength": 40, "description": "Optional Lucide icon in the kicker, e.g. 'map-pin'"},
+      "land_at": {"type": ["string", "null"], "default": null, "description": "word id where the accent rule draws"}
+    },
+    "additionalProperties": false
+  },
+  "props_hint": "name (req, <=34), kicker? <=34, icon? lucide name, land_at? word",
+  "key_moment_prop": "land_at",
+  "fallback": "ovl.side_callout",
+  "gpu": "none",
+  "css3d_fallback": null,
+  "text_card": false,
+  "loop_bg": null,
+  "tags": ["overlay", "lower third", "name", "place", "label"],
+  "source": {"block": "lt-kicker-name, lt-accent-underline, lt-side-rule", "license": "Apache-2.0", "notes": "Motion (kicker drop, masked name rise, rule draw with power4.out, retract on exit) adapted from the catalog lt-* lower thirds; VBase markup, sizes fitted for 9:16 with real font metrics."}
+}
